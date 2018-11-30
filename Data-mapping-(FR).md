@@ -40,7 +40,7 @@ Dans cet exemple, l'objet ApiSeance est recopié tel quel et muni du sigle et du
 
 Ensuite, en ce qui concerne les entités de la base de données, les extensions placées dans le fichier [SignetsDbMapperExt](https://github.com/ApplETS/Notre-Dame/blob/master/android/repository/src/main/kotlin/ca/etsmtl/repository/data/db/entity/mapper/SignetsDbMapperExt.kt) se chargent de les convertir vers des modèles qui pourront être utilisés par le client.
 
-![](https://github.com/ApplETS/Notre-Dame/tree/master/android/docs/images/mappers.png)
+![](https://github.com/ApplETS/Notre-Dame/blob/master/android/docs/images/mappers.png)
 
 # Références
 * https://youtu.be/3Mq5newPdck?t=1466
