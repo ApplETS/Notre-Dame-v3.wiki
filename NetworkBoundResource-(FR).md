@@ -7,4 +7,4 @@ Trois états sont possibles :
 La classe NetworkBoundResource implémente une stratégie permettant au client d'afficher les données en cache pendant la récupération des données provenant du serveur. Cette stratégie est expliquée dans la [documentation de Jetpack](https://developer.android.com/jetpack/docs/guide#addendum). 
 
 Le diagramme de séquence suivant présente le début de cette stratégie où le disque est observé. À cette étape, la classe NetworkBoundResource indique qu'aucune donnée a été récupérée et que la récupération est en cours. 
-![](https://github.com/ApplETS/Notre-Dame/tree/master/android/docs/images/NetworkBoundResource_Initialization.png)
+![](https://github.com/ApplETS/Notre-Dame/blob/master/android/docs/images/NetworkBoundResource_Initialization.png)
