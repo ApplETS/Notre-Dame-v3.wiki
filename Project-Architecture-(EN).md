@@ -40,5 +40,29 @@ Here is an example of usage with the [map operator](https://kotlin.github.io/kot
 6. The repository calls the API module to start fetching data from the webservice.
 7. The webservice returns a response. If the call succeeded, the repository updates the DB with the new data. The `Channel` is also updated with a "success status" and new data coming from the DB. If the call failed, the DB is not updated with the new data. However, the `Channel` is updated with a "failure" status.
 
+### How to deliver the data and a status?
+To do so, use the `Resource` class. It encapsulates both the data and its state.
+``` kotlin
+class Resource<T> private constructor(val status: Status, val data: T?, val message: String?) {
+    enum class Status {
+        SUCCESS,
+        ERROR,
+        LOADING
+    }
+
+    companion object {
+        fun <T> success(data: T): Resource<T> = Resource(Status.SUCCESS, data, null)
+        fun <T> error(msg: String, data: T?): Resource<T> = Resource(Status.ERROR, data, msg)
+        fun <T> loading(data: T?): Resource<T> = Resource(Status.LOADING, data, null)
+    }
+
+    ...
+}
+```
+Use one of the static methods to create a `Resource` instance. For example, to encapsulate a data called "myData" and a loading status, you can do like so:
+``` kotlin
+Resource.loading(myData)
+```
+
 ## DB
 The database module uses [SQLDelight](https://github.com/square/sqldelight) to persist the app's data. 
