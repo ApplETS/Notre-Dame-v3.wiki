@@ -40,7 +40,7 @@ Here is an example of usage with the [map operator](https://kotlin.github.io/kot
 6. The repository calls the API module to start fetching data from the webservice.
 7. The webservice returns a response. If the call succeeded, the repository updates the DB with the new data. The `Channel` is also updated with a "success status" and new data coming from the DB. If the call failed, the DB is not updated with the new data. However, the `Channel` is updated with a "failure" status.
 
-### How to deliver the data and a status?
+### How to deliver the data and its status?
 To do so, use the `Resource` class. It encapsulates both the data and its state.
 ``` kotlin
 class Resource<T> private constructor(val status: Status, val data: T?, val message: String?) {
