@@ -76,7 +76,7 @@ Resource.loading(myData)
 ```
 
 ## DB
-The database module uses [SQLDelight](https://github.com/square/sqldelight) to persist the app's data. 
+The database module uses [SQLDelight](https://github.com/square/sqldelight) to persist the app's data. The library let you write write SQL statements from which their Gradle plugin will generate APIs to run your queries. Please refer to their documentation for more information.
 
 ## Platform-Specific Modules
 <details open><summary>Android</summary>-</details>
