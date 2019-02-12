@@ -7,3 +7,5 @@
 # English
 ### Android
 * [Architecture](https://github.com/ApplETS/Notre-Dame/wiki/Architecture-(EN))
+### Multiplatform
+* [Architecture](https://github.com/ApplETS/Notre-Dame/wiki/Project-Architecture-(EN))
