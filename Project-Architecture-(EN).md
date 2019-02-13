@@ -79,6 +79,7 @@ Resource.loading(myData)
 The database module uses [SQLDelight](https://github.com/square/sqldelight) to persist the app's data. The library let you write write SQL statements from which their Gradle plugin will generate APIs to run your queries. Please refer to their documentation for more information.
 
 ## Platform-Specific Modules
-<details open><summary>Android</summary>-</details>
+### Android
+A [viewModelScope](https://android.googlesource.com/platform/frameworks/support/+/androidx-master-dev/lifecycle/viewmodel/ktx/src/main/java/androidx/lifecycle/ViewModel.kt#34) extension was added for the [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel) class. We can use it to launch coroutines inside our `ViewModel`s.
 
-<details open><summary>iOS</summary>-</details>
+### iOS
