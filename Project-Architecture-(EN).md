@@ -10,7 +10,9 @@ The project has three main modules:
 ![](https://github.com/ApplETS/Notre-Dame/blob/architecture_diagram/docs/images/architecture_multiplatform.png)
 
 ## ViewModel
-`ViewModel`s provide the data for the UI.
+`ViewModel`s retrieve the necessary data, applies the UI logic and then exposes relevant data for the view to consume. `ViewModel`s expose streams of events to which the Views can bind to. The views also notify the `ViewModels` about different actions. In this project, `ViewModel`s expose [Coroutines Channels](https://kotlinlang.org/docs/reference/coroutines/channels.html) to the View.
+
+The view has a reference to its `ViewModel` but the `ViewModel` has no information about the `View`. A `ViewModel` must never reference a view. 
 
 ## Repository
 The repository module implements the [repository pattern](https://commonsware.com/AndroidArch/previews/the-repository-pattern). The repository module serves as a clean API so that that the rest of the app can retrieve data easily. It acts as a mediator for between the `DB` and the `API` modules. The module handle data operations by using [Coroutines Suspend Functions](https://kotlinlang.org/docs/reference/coroutines/composing-suspending-functions.html).
