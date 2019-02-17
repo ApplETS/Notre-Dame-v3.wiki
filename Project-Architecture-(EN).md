@@ -13,7 +13,7 @@ The project has three main modules:
 `ViewModel`s provide the data for the UI.
 
 ## Repository
-The repository module  serves as a clean API so that that the rest of the app can retrieve data easily. It acts as a mediator for between the `DB` and the `API` modules. The module handle data operations by using [Coroutines Suspend Functions](https://kotlinlang.org/docs/reference/coroutines/composing-suspending-functions.html).
+The repository module implements the [repository pattern](https://commonsware.com/AndroidArch/previews/the-repository-pattern). The repository module serves as a clean API so that that the rest of the app can retrieve data easily. It acts as a mediator for between the `DB` and the `API` modules. The module handle data operations by using [Coroutines Suspend Functions](https://kotlinlang.org/docs/reference/coroutines/composing-suspending-functions.html).
 
 The repository creates and returns a [Coroutine Channel](https://kotlinlang.org/docs/reference/coroutines/channels.html) that the app "subscribes" to in order to be notified of further updates. The `Channel` will be updated with relevant data and a status (loading, success or failure). The status allows the UI to update its state accordingly. For example, for the loading status, the UI can display a loading bar. 
 
