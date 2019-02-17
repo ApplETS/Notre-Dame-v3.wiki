@@ -9,6 +9,9 @@ The project has three main modules:
 ## Architecture Diagram</summary>
 ![](https://github.com/ApplETS/Notre-Dame/blob/architecture_diagram/docs/images/architecture_multiplatform.png)
 
+## ViewModel
+`ViewModel`s provide the data for the UI.
+
 ## Repository
 The repository module  serves as a clean API so that that the rest of the app can retrieve data easily. It acts as a mediator for between the `DB` and the `API` modules. The module handle data operations by using [Coroutines Suspend Functions](https://kotlinlang.org/docs/reference/coroutines/composing-suspending-functions.html).
 
@@ -56,6 +59,9 @@ Resource.loading(myData)
 
 ## DB
 The database module uses [SQLDelight](https://github.com/square/sqldelight) to persist the app's data. The library let you write write SQL statements from which their Gradle plugin will generate APIs to run your queries. Please refer to their documentation for more information.
+
+## API
+
 
 ## Platform-Specific Modules
 ### Android
