@@ -14,8 +14,11 @@ The project has three main modules:
 
 The view has a reference to its `ViewModel` but the `ViewModel` has no information about the `View`. A `ViewModel` must never reference a view. 
 
-### Android
+<details><summary>Android</summary>
+
 A [viewModelScope](https://android.googlesource.com/platform/frameworks/support/+/androidx-master-dev/lifecycle/viewmodel/ktx/src/main/java/androidx/lifecycle/ViewModel.kt#34) extension is available for the [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel) class. We can use it to launch coroutines inside our `ViewModel`s.
+
+</details>
 
 ## Repository
 The repository module implements the [repository pattern](https://commonsware.com/AndroidArch/previews/the-repository-pattern). The repository module serves as a clean API so that that the rest of the app can retrieve data easily. It acts as a mediator for between the `DB` and the `API` modules. The module handle data operations by using [Coroutines Suspend Functions](https://kotlinlang.org/docs/reference/coroutines/composing-suspending-functions.html).
