@@ -7,12 +7,15 @@ The project has three main modules:
 | [shared](https://github.com/ApplETS/Notre-Dame/tree/master/shared)  	| The [shared](https://github.com/ApplETS/Notre-Dame/tree/master/shared) module contains common code used by the [android](https://github.com/ApplETS/Notre-Dame/tree/master/android) module and the [ios](https://github.com/ApplETS/Notre-Dame/tree/master/ios) module. To access platform APIs, the code in this module make use of the [expect/actual mechanism](https://kotlinlang.org/docs/reference/platform-specific-declarations.html) provided by Kotlin. The code in this module rely on multiplatform libraries such as [SQLDelight](https://github.com/square/sqldelight) and [Kotlin Coroutines](https://kotlinlang.org/docs/reference/coroutines-overview.html). 	|
 
 ## Architecture Diagram</summary>
-![](https://github.com/ApplETS/Notre-Dame/blob/architecture_diagram/docs/images/architecture_multiplatform.png)
+![](https://github.com/ApplETS/Notre-Dame/blob/master/docs/images/architecture_multiplatform.png)
 
 ## ViewModel
 `ViewModel`s retrieve the necessary data, applies the UI logic and then exposes relevant data for the view to consume. `ViewModel`s expose streams of events to which the Views can bind to. The views also notify the `ViewModels` about different actions. In this project, `ViewModel`s expose [Coroutines Channels](https://kotlinlang.org/docs/reference/coroutines/channels.html) to the View.
 
 The view has a reference to its `ViewModel` but the `ViewModel` has no information about the `View`. A `ViewModel` must never reference a view. 
+
+### Android
+A [viewModelScope](https://android.googlesource.com/platform/frameworks/support/+/androidx-master-dev/lifecycle/viewmodel/ktx/src/main/java/androidx/lifecycle/ViewModel.kt#34) extension is available for the [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel) class. We can use it to launch coroutines inside our `ViewModel`s.
 
 ## Repository
 The repository module implements the [repository pattern](https://commonsware.com/AndroidArch/previews/the-repository-pattern). The repository module serves as a clean API so that that the rest of the app can retrieve data easily. It acts as a mediator for between the `DB` and the `API` modules. The module handle data operations by using [Coroutines Suspend Functions](https://kotlinlang.org/docs/reference/coroutines/composing-suspending-functions.html).
@@ -63,10 +66,3 @@ Resource.loading(myData)
 The database module uses [SQLDelight](https://github.com/square/sqldelight) to persist the app's data. The library let you write write SQL statements from which their Gradle plugin will generate APIs to run your queries. Please refer to their documentation for more information.
 
 ## API
-
-
-## Platform-Specific Modules
-### Android
-A [viewModelScope](https://android.googlesource.com/platform/frameworks/support/+/androidx-master-dev/lifecycle/viewmodel/ktx/src/main/java/androidx/lifecycle/ViewModel.kt#34) extension was added for the [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel) class. We can use it to launch coroutines inside our `ViewModel`s.
-
-### iOS
