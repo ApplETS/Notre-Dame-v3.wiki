@@ -2,9 +2,11 @@
 
 ## Pourquoi développez-vous une nouvelle version?
 
-## Pourquoi faites-vous un "beta test"?
+## Pourquoi faites-vous un test "beta"?
 
 ## Puis-je garder la version d'ÉTSMobile que j'ai installé actuellement?
+
+## Quand comptez-vous ajouter "X"?
 
 ## Quand la version finale sera-t-elle disponible?
 
