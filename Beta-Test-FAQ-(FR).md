@@ -10,6 +10,10 @@ Nous avons remarqué que dans la version 2 d'ÉTSMobile, il y avait beaucoup de 
 
 Nous voulons donc être plus près des utilisateurs concernant les fonctionnalités à implémenter, mais aussi quant aux problèmes qui peuvent apparaitre de manière sournoise. 🐛 
 
+## Qu'est-ce que Notre-Dame?
+
+Notre-Dame est le nom de code de développement que nous avons décidé d'utiliser pour la nouvelle version d'ÉTSMobile. Par contre, à sa sortie, celle-ci sera considéré comme étant la version 3.
+
 ## Puis-je garder la version d'ÉTSMobile que j'ai installé actuellement?
 
 Bien sûr! La version 2 et la version beta d'ÉTSMobile peuvent vivre côtes-à-côtes.🤞
@@ -52,6 +56,6 @@ L'idéal serait de créer un "[Issue](https://github.com/ApplETS/Notre-Dame/issu
 
 Tu peux soit:
 
-1. Faire un "[Pull Request](https://github.com/ApplETS/Notre-Dame/pulls)" afin de contribuer directement au projet.
-2. T'inscrire au club afin que tu puisses contribuer au projets et aux autres activités organisées.
+1. Faire un "[Pull Request](https://github.com/ApplETS/Notre-Dame/pulls)" afin de contribuer directement au projet. 👨‍💻 👩‍💻
+2. T'inscrire au club afin que tu puisses contribuer au projets et aux autres activités organisées. 💯
 3. Trouver quelqu'un pour faire qui serait intéressé aux points 1 et 2! 💪 
