@@ -1,16 +1,38 @@
-# Questions fréquemment posées
+# Questions fréquemment posées 🤔 
 
 ## Pourquoi développez-vous une nouvelle version?
 
+Comme tu l'as probablement remarqué, il n'y a pas eu de récentes mises-à-jour au niveau des fonctionnalités sur ÉTSMobile depuis un certain temps. En effet, plusieurs raisons ont fait en sorte que la version 2 ne peut être maintenue.🚫 Par conséquent, une nouvelle version refaite à neuf ("built from the ground up") est en cours de développement. Celle-ci facilitera le développement entre les plateformes Android et iOS. 🙌 
+
 ## Pourquoi faites-vous un test "beta"?
+
+Nous avons remarqué que dans la version 2 d'ÉTSMobile, il y avait beaucoup de fonctionnalités qui n'étaient pas nécessairement connues et accessibles pour tout le monde. De plus, il y a certains "bugs" que nous remarquons qu'à partir du moment qu'une mise-à-jour est disponible.
+
+Nous voulons donc être plus près des utilisateurs concernant les fonctionnalités à implémenter, mais aussi quant aux problèmes qui peuvent apparaitre de manière sournoise. 🐛 
 
 ## Puis-je garder la version d'ÉTSMobile que j'ai installé actuellement?
 
+Bien sûr! La version 2 et la version beta d'ÉTSMobile peuvent vivre côtes-à-côtes.🤞
+
 ## Quand comptez-vous ajouter "X"?
+
+En général, nous avons remarqué que les étudiants consultent principalement ÉTSMobile pour leurs **résultats scolaires** ainsi que **l'horaire de leurs cours**. 📚 De plus, nous voulions que les étudiants puissent avoir accès à ces données rapidement. Par conséquent, nous voulions que ces fonctionnalités soient mises de l'avant. Voici donc la liste des fonctionnalités prévues d'ici le déploiement de la version officielle:
+
+- Résultats scolaires
+- Horaire des cours
+- Tableau de bord (Pour un accès plus rapide aux données)
+- Notifications en temps réel
+- Procédures en cas d'urgence (Requis par l'ÉTS)
+
+Cela dit, si une fonctionnalité peut être proposé dans les "[Issues](https://github.com/ApplETS/Notre-Dame/issues)" du projet ou un "[Pull Request](https://github.com/ApplETS/Notre-Dame/pulls)" peut même être proposé. 👍 
 
 ## Quand la version finale sera-t-elle disponible?
 
-## Est-ce qu'il y aura une version éventuelle pour le système iOS?
+Nous n'avons pas encore de date de sortie officielle quant à la nouvelle version de l'application. Nous vous tiendrons informé des derniers changements à travers les différents médias sociaux du club.
+
+## Est-ce qu'il y aura aussi une nouvelle version pour le système iOS?
+
+Une nouvelle version d'ÉTSMobile est effectivement prévue prévue pour iOS. Cependant, dû au manque de développeurs travaillant sur la plateforme, il est plus difficile de donner une date concrète. Comme tu le sais probablement, l'application est entièrement développée/maintenue par le club et non par l'école donc nous devons trouver les ressources par nous même.
 
 ## Pourquoi y-a-t-il autant de mises-à-jour?
 
