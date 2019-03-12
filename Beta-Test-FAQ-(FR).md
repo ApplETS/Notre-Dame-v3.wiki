@@ -36,6 +36,22 @@ Une nouvelle version d'ÉTSMobile est effectivement prévue prévue pour iOS. Ce
 
 ## Pourquoi y-a-t-il autant de mises-à-jour?
 
+Nous tentons l'élaboration d'une technique appelé [livraison continue](https://fr.wikipedia.org/wiki/Livraison_continue) qui permet à un logiciel d'être mis-à-jour de manière continue. Par conséquent, il est possible qu'il y ait beaucoup de mises-à-jour qui se présentent. Nous sommes en train de regarder quel serait la meilleure cadence de mise-à-jour. 
+
+Pour ceux qui auraient certains problèmes avec les mises-à-jour, il serait préférable d'activer les mises-à-jour automatiques pour l'application sur votre appareil. ✅ 
+
 ## Comment puis-je vous contacter en cas de problèmes?
 
+L'idéal serait de créer un "[Issue](https://github.com/ApplETS/Notre-Dame/issues)" afin que nous puissions reproduire le problème. Étant donné que nous n'avons pas encore de gabarits pour la rédaction. Nous aimerions que le format suivant soit utilisé:
+
+- Modèle de l'appareil
+- Version de l'appareil
+- Procédure pour reproduction du problème
+ 
 ## Votre projet est bien intéressant, comment puis-je contribuer?
+
+Tu peux soit:
+
+1. Faire un "[Pull Request](https://github.com/ApplETS/Notre-Dame/pulls)" afin de contribuer directement au projet.
+2. T'inscrire au club afin que tu puisses contribuer au projets et aux autres activités organisées.
+3. Trouver quelqu'un pour faire qui serait intéressé aux points 1 et 2! 💪 
