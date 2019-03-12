@@ -30,7 +30,7 @@ En général, nous avons remarqué que les étudiants consultent principalement 
 
 Cela dit, si une fonctionnalité peut être proposé dans les "[Issues](https://github.com/ApplETS/Notre-Dame/issues)" du projet ou un "[Pull Request](https://github.com/ApplETS/Notre-Dame/pulls)" peut même être proposé. 👍 
 
-## Quand la version finale sera-t-elle disponible?
+## Quand la version finale sera-t-elle disponible? 🗓 
 
 Nous n'avons pas encore de date de sortie officielle quant à la nouvelle version de l'application. Cela dit, nous vous tiendrons informé des derniers changements à travers les différents médias sociaux du club.
 
