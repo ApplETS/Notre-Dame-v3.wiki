@@ -28,7 +28,7 @@ Cela dit, si une fonctionnalité peut être proposé dans les "[Issues](https://
 
 ## Quand la version finale sera-t-elle disponible?
 
-Nous n'avons pas encore de date de sortie officielle quant à la nouvelle version de l'application. Nous vous tiendrons informé des derniers changements à travers les différents médias sociaux du club.
+Nous n'avons pas encore de date de sortie officielle quant à la nouvelle version de l'application. Cela dit, nous vous tiendrons informé des derniers changements à travers les différents médias sociaux du club.
 
 ## Est-ce qu'il y aura aussi une nouvelle version pour le système iOS?
 
