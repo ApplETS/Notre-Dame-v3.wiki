@@ -51,7 +51,9 @@ L'idéal serait de créer un "[Issue](https://github.com/ApplETS/Notre-Dame/issu
 - Modèle de l'appareil
 - Version de l'appareil
 - Procédure pour reproduction du problème
- 
+
+De plus, tu peux reporter quelque problème que ce soit ou bien proposer de nouvelles fonctionnalités avec l'outil "Rapporter un bogue" dans la section "Plus" de l'application.
+
 ## Votre projet est bien intéressant, comment puis-je contribuer?
 
 Tu peux soit:
