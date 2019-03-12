@@ -36,7 +36,7 @@ Nous n'avons pas encore de date de sortie officielle quant à la nouvelle versio
 
 ## Est-ce qu'il y aura aussi une nouvelle version pour le système iOS?
 
-Une nouvelle version d'ÉTSMobile est effectivement prévue prévue pour iOS. Cependant, dû au manque de développeurs travaillant sur la plateforme, il est plus difficile de donner une date concrète. Comme tu le sais probablement, l'application est entièrement développée/maintenue par le club et non par l'école donc nous devons trouver les ressources par nous même.
+Une nouvelle version d'ÉTSMobile est effectivement prévue prévue pour iOS. Cependant, dû au manque de développeurs travaillant sur la plateforme, il est plus difficile de donner une date concrète. Comme tu le sais probablement, l'application est entièrement développée/maintenue par le club et non par l'école donc nous devons trouver les ressources nous-mêmes.
 
 ## Pourquoi y-a-t-il autant de mises-à-jour?
 
