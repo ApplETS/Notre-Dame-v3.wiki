@@ -12,6 +12,8 @@
 
 ## Est-ce qu'il y aura une version éventuelle pour le système iOS?
 
+## Pourquoi y-a-t-il autant de mises-à-jour?
+
 ## Comment puis-je vous contacter en cas de problèmes?
 
 ## Votre projet est bien intéressant, comment puis-je contribuer?
