@@ -1,4 +1,4 @@
-# Questions fréquemment posées 🤔 
+# Foire aux questions 🤔 
 
 ## Pourquoi développez-vous une nouvelle version?
 
