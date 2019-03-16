@@ -59,5 +59,5 @@ De plus, tu peux reporter quelque problème que ce soit ou bien proposer de nouv
 Tu peux soit:
 
 1. Faire un "[Pull Request](https://github.com/ApplETS/Notre-Dame/pulls)" afin de contribuer directement au projet. 👨‍💻 👩‍💻
-2. T'inscrire au club afin que tu puisses contribuer au projets et aux autres activités organisées. 💯
-3. Trouver quelqu'un pour faire qui serait intéressé aux points 1 et 2! 💪 
+2. T'inscrire au club afin que tu puisses contribuer aux projets et aux autres activités organisées. 💯
+3. Trouver quelqu'un qui serait intéressé aux points 1 et 2! 💪 
