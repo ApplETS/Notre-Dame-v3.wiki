@@ -28,7 +28,7 @@ En général, nous avons remarqué que les étudiants consultent principalement 
 - Notifications en temps réel
 - Procédures en cas d'urgence (Requis par l'ÉTS)
 
-Cela dit, si une fonctionnalité peut être proposé dans les "[Issues](https://github.com/ApplETS/Notre-Dame/issues)" du projet ou un "[Pull Request](https://github.com/ApplETS/Notre-Dame/pulls)" peut même être proposé. 👍 
+Cela dit, si une fonctionnalité peut être proposé dans les "[Issues](https://github.com/ApplETS/Notre-Dame/issues)" du projet ou un "[Pull Request](https://github.com/ApplETS/Notre-Dame/pulls)" peut même être élaboré. 👍 
 
 ## Quand la version finale sera-t-elle disponible? 🗓 
 
