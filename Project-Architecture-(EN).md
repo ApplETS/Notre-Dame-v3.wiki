@@ -1,3 +1,5 @@
+### This document is a WIP.
+
 The project has three main modules: 
 
 | Module  	| Description                                                                                                                                                                                                                                                                                          	|
@@ -69,3 +71,4 @@ Resource.loading(myData)
 The database module uses [SQLDelight](https://github.com/square/sqldelight) to persist the app's data. The library let you write write SQL statements from which their Gradle plugin will generate APIs to run your queries. Please refer to their documentation for more information.
 
 ## API
+https://ktor.io/clients/http-client/multiplatform.html
