@@ -7,5 +7,7 @@
 # English
 ### Android
 * [Architecture](https://github.com/ApplETS/Notre-Dame/wiki/Architecture-(EN))
+* [Deployment](https://github.com/ApplETS/Notre-Dame/wiki/Android-App-Deployment-(EN))
+* [Push Notifications](https://github.com/ApplETS/Notre-Dame/wiki/Push-Notifications-(EN))
 ### Multiplatform
 * [Architecture](https://github.com/ApplETS/Notre-Dame/wiki/Project-Architecture-(EN))
