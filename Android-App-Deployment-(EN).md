@@ -23,6 +23,6 @@ The [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/an
 * service_account_credentials_beta.json: A file containing the private key of the service account used by Gradle Play Publisher to access the Play Developer API
 
 ### Step 3: Publish on the Play Store
-The [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/android/scripts/deploy_beta.sh)  will run the `publishBetaReleaseApk` Gradle command which will deploy on the Play Store. After a moment, the update should be available to the users.
+The [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/android/scripts/deploy_beta.sh)  will run the `publishBetaReleaseApk` Gradle command which will deploy the app on the Play Store. After a moment, the update should be available to the users.
 
 # What about the production version?
