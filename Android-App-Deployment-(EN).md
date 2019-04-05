@@ -1,6 +1,10 @@
 This document is a WIP.
 
-Currently, the deployment of the beta flavor is done automatically by [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) and [Travis-CI](https://travis-ci.org/). Familiarize yourself with those tools before reading the following.
+Currently, the deployment of the beta flavor is done automatically by [Travis-CI](https://travis-ci.org/) and [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher).
+
+# [Travis-CI](https://travis-ci.org/)
+# [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher)
+# Google App Signing
 
 The release process starts when a commit is made on master. Even the though the process is automated, human intervention is still needed to update the release notes published on the Play Store. The app's release notes are stored [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/app/src/main/play/release-notes). Before committing on master, the release notes and should be changed. If not, the previous release notes will be used. 
 
@@ -20,3 +24,5 @@ The [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/an
 
 ### Step 3: Publish on the Play Store
 The [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/android/scripts/deploy_beta.sh)  will run the `publishBetaReleaseApk` Gradle command which will deploy on the Play Store. After a moment, the update should be available to the users.
+
+# What about the production version?
