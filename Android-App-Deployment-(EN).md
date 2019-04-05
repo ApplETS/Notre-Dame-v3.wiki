@@ -1,14 +1,19 @@
 This document is a WIP.
 
-Currently, the deployment of the beta flavor is done automatically by [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) and [Travis-CI](https://travis-ci.org/). Human intervention is only needed to update the message and the screenshots published on the Play Store. Here are the steps done by those tools for the beta flavor:
+Currently, the deployment of the beta flavor is done automatically by [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) and [Travis-CI](https://travis-ci.org/). Familiarize yourself with those tools before reading the following.
+
+The release process starts when a commit is made on master. Even the though the process is automated, human intervention is still needed to update the release notes published on the Play Store. The app's release notes are stored [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/app/src/main/play/release-notes). Before committing on master, the release notes and should be changed. If not, the previous release notes will be used. 
+
+# The release process
+Here are the steps done by  [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) and [Travis-CI](https://travis-ci.org/) for the beta flavor:
 
 ### Step 1: Commit on master
 The process starts when a commit is made to master. A build is normally run by Travis according the [travis.yml](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml) file. If the build succeeded, Travis will also execute the [deploy block](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml#L51) which simply execute the [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/android/scripts/deploy_beta.sh).
 
-### Step 2: Decrypt file secret files
+### Step 2: Decrypt secret files
 The [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/android/scripts/deploy_beta.sh) will start by decrypting and placing the following files in the right directory:
 * google-services.json: A config file used for Firebase
-* secrets.xml: A file containing API keys
-* etsm_upload_ks.jks: 
-* keystore.properties
-* service_account_credentials_beta.json
+* secrets.xml: A file containing API keys used by the app to access various API's such as Google Maps or Buglife.
+* etsm_upload_ks.jks: The keystore containing the upload key
+* keystore.properties: A keystore peroperty file that contains the path to the keystore, the keystore's password, the upload key's alias and the upload key's password. Those information are used in the `signingConfigs` block of the app's [build.gradle](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/build.gradle)
+* service_account_credentials_beta.json: A file containing the private key of the service account used by Gradle Play Publisher to access the Play Developer API
