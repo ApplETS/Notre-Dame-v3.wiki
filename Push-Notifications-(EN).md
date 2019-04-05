@@ -24,15 +24,15 @@ This feature is nice in theory but how can we get this working on a given device
 
 2. Once a user is authenticated into ÉTSMobile, it's FCM Instance ID is sent over AWS SNS where it is being stored to a platform application. A platform endpoint for the device is also created at this time. Personal information not used by AWS can be stored in the platform. In this case, the **student ID** is kept for further usage)
 
-3. If correctly configured, the platform application is subscribed to a topic that is notified every time a new platform endpoint is created. In this case, the information regarding the endpoint is saved over to a [AWS Simple Queue Service (SQS)](https://aws.amazon.com/sqs) queue.
+3. If correctly configured, the platform application notifies a topic with a message that contains it's information everytime a platform endpoint is created, modified, and deleted. A [AWS Simple Queue Service (SQS)](https://aws.amazon.com/sqs) queue is subscribed to the topic and thus saves the message for further usage.
 
-4. Internally, a process from ÉTS reads the messages from the queues and saves the platform endpoint to a given student profile inside MonÉTS. (Since the student ID has been saved earlier when registering the device) 
+4. Internally, a process from ÉTS reads the messages from the SQS queue and saves the platform endpoint to a given student profile inside MonÉTS. (Using the student ID that has been saved earlier when registering the device) 
 
 5. When a notification is available for a student on the web portal, MonÉTS also creates a request that sends the notifications's content to all SNS platform endpoints it has saved for the given student. 
 
 6. Based on the platform endpoint, SNS sends a request containing the message for the notification to FCM.
 
-7. Finally, FCM delivers the message to every device that a student has. A notification is created and is shown on screen.(Shown later if the device isn't connected, etc...)
+7. Finally, FCM delivers the message to the device based on it's Instance ID. A notification is created and is shown on screen. (Shown later if the device isn't connected, etc...)
 
 **Note: This process happens whenever a new token is generated and not only on first login.**
 
