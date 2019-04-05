@@ -1,5 +1,3 @@
-# Push Notifications
-
 Notifications for ÉTSMobile are handled through a mix of the following services:
 
 - [MonÉTS](https://portail.etsmtl.ca)
@@ -11,11 +9,11 @@ Notifications for ÉTSMobile are handled through a mix of the following services
 
 At it's most basic form, MonÉTS acts as a portal for the various services for the students in ÉTS. Students can receive notifications as well from this service. To do so, when a notification is received in MonÉTS, the service saves it in it's web application but also sends it through AWS SNS. SNS then sends the message to the user's device based on it's platform. 
 
-## Why using AWS SNS
+# Why using AWS SNS
 
 Historically, ÉTSMobile was developped on iOS, Android and Windows Phone. Since handling notifications for 3 different platforms would prove itself difficult since each platforms has it's caveats, it was easier at the time to consider a unified solution that could send a message to the required platform. Even though Windows Phone is no longer developped and solutions like FCM can work on iOS/Android, since ÉTS's system is using SNS internally, if it's not broken, don't fix it! :+1:
 
-## Device registration flow
+# Device registration flow
 
 This feature is nice in theory but how can we get this working on a given device? It can get a bit difficult to understand at first so below is a high level view explaining the registration flow for Android using FCM. We're assuming that the same process could be applicated to iOS using both APNs and FCM as well. The process is also explained over in the [AWS documentation](https://docs.aws.amazon.com/sns/latest/dg/sns-mobile-application-as-subscriber.html).
 
@@ -36,9 +34,9 @@ This feature is nice in theory but how can we get this working on a given device
 
 **Note: This process happens whenever a new token is generated and not only on first login.**
 
-## Implementation
+# Implementation
 
-### Android
+## Android
 
 In order to implement this correctly, you will need the [AWS SNS SDK](https://github.com/aws-amplify/aws-sdk-android) as well as the [Firebase SDK](https://firebase.google.com/docs/android/setup). We're assuming that a [platform application](https://docs.aws.amazon.com/sns/latest/dg/mobile-push-send-register.html) and a Firebase project is also created. Normally a platform application for production and development purposes are created. Please check with ÉTS if that's not the case so they can configure it for you.
 
