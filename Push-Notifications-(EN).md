@@ -11,7 +11,7 @@ At it's most basic form, MonÉTS acts as a portal for the various services for t
 
 # Why using AWS SNS
 
-Historically, ÉTSMobile was developped on iOS, Android and Windows Phone. Since handling notifications for 3 different platforms would prove itself difficult since each platforms has it's caveats, it was easier at the time to consider a unified solution that could send a message to the required platform. Even though Windows Phone is no longer developped and solutions like FCM can work on iOS/Android, since ÉTS's system is using SNS internally, if it's not broken, don't fix it! :+1:
+Historically, ÉTSMobile was developped on iOS, Android and Windows Phone. Because handling notifications for 3 different platforms would prove itself difficult since each platforms has it's caveats, it was easier at the time to consider a unified solution that could send a message to the required platform. Even though Windows Phone is no longer developped and solutions like FCM can work on iOS/Android, since ÉTS's system is using SNS internally, if it's not broken, don't fix it! :+1:
 
 # Device registration flow
 
