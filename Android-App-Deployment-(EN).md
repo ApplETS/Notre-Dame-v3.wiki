@@ -17,3 +17,6 @@ The [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/an
 * etsm_upload_ks.jks: The keystore containing the upload key
 * keystore.properties: A keystore peroperty file that contains the path to the keystore, the keystore's password, the upload key's alias and the upload key's password. Those information are used in the `signingConfigs` block of the app's [build.gradle](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/build.gradle)
 * service_account_credentials_beta.json: A file containing the private key of the service account used by Gradle Play Publisher to access the Play Developer API
+
+### Step 3: Deploy on the Play Store
+The [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/android/scripts/deploy_beta.sh)  will run the `publishBetaReleaseApk` Gradle command which will deploy on the Play Store. After a moment, the update should be available to the users.
