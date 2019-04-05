@@ -19,7 +19,7 @@ The [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/an
 * google-services.json: A config file used for Firebase
 * secrets.xml: A file containing API keys used by the app to access various API's such as Google Maps or Buglife.
 * etsm_upload_ks.jks: The keystore containing the upload key
-* keystore.properties: A keystore property file that contains the path to the keystore, the keystore's password, the upload key's alias and the upload key's password. Those information are used in the `signingConfigs` block of the app's [build.gradle](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/build.gradle)
+* keystore.properties: A keystore property file that contains the keystore's name, the keystore's password, the upload key's alias and the upload key's password. Those information are used in the `signingConfigs` block of the app's [build.gradle](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/build.gradle)
 * service_account_credentials_beta.json: A file containing the private key of the service account used by Gradle Play Publisher to access the Play Developer API
 
 ### Step 3: Publish on the Play Store
