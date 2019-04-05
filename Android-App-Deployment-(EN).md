@@ -6,8 +6,11 @@ Not much. Currently, the deployment of the beta flavor is done automatically by 
 ## What are steps done by Gradle Play Publisher and Travis-CI?
 Here are the steps done by  [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) and [Travis-CI](https://travis-ci.org/) to release the beta version:
 
-### Step 1: Commit on master
-The process starts when a commit is made to master. A build is normally run by Travis according the [travis.yml](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml) file. If the build succeeded, Travis will also execute the [deploy block](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml#L51) which simply execute the [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/android/scripts/deploy_beta.sh).
+### Step 0: Commit on master
+The process starts when a commit is made to master. 
+
+### Step 1: Run a build
+A build is normally run by Travis according the [travis.yml](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml) file. If the build succeeded, Travis will also execute the [deploy block](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml#L51) which simply execute the [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/android/scripts/deploy_beta.sh).
 
 ### Step 2: Decrypt secret files
 The [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/android/scripts/deploy_beta.sh) will start by decrypting and placing the following files in the right directory:
