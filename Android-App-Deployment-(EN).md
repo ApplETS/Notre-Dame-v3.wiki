@@ -5,7 +5,7 @@ Currently, the deployment of the beta flavor is done automatically by [Gradle Pl
 The release process starts when a commit is made on master. Even the though the process is automated, human intervention is still needed to update the release notes published on the Play Store. The app's release notes are stored [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/app/src/main/play/release-notes). Before committing on master, the release notes and should be changed. If not, the previous release notes will be used. 
 
 # The release process
-Here are the steps done by  [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) and [Travis-CI](https://travis-ci.org/) for the beta flavor:
+Here are the steps done by  [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) and [Travis-CI](https://travis-ci.org/) to release the beta version:
 
 ### Step 1: Commit on master
 The process starts when a commit is made to master. A build is normally run by Travis according the [travis.yml](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml) file. If the build succeeded, Travis will also execute the [deploy block](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml#L51) which simply execute the [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/android/scripts/deploy_beta.sh).
