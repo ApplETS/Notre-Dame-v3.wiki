@@ -13,7 +13,7 @@ At it's most basic form, MonÉTS acts as a portal for the various services for t
 
 Historically, ÉTSMobile was developped on iOS, Android and Windows Phone. Because handling notifications for 3 different platforms would prove itself difficult since each platforms has it's caveats, it was easier at the time to consider a unified solution that could send a message to the required platform. Even though Windows Phone is no longer developped and solutions like FCM can work on iOS/Android, if it's not broken, don't fix it! :+1:
 
-# Device registration flow
+# Device registration/Retrievement process
 
 This feature is nice in theory but how can we get this working on a given device? It can get a bit difficult to understand at first so below is a high level view explaining the registration flow for Android using FCM. We're assuming that the same process could be applicated to iOS using both APNs and FCM as well. The process is also explained over in the [AWS documentation](https://docs.aws.amazon.com/sns/latest/dg/sns-mobile-application-as-subscriber.html).
 
@@ -26,11 +26,13 @@ This feature is nice in theory but how can we get this working on a given device
 
 3. If correctly configured, the platform application is subscribed to a topic that is notified every time a new platform endpoint is created. In this case, the information regarding the endpoint is saved over to a [AWS Simple Queue Service (SQS)](https://aws.amazon.com/sqs) queue.
 
-4. Internally, a process from ÉTS reads the messages from the queues and saves the platform endpoint to a given student profile inside MonÉTS. (Since the student ID has been saved earlier when registering the device) Thus, when a notification is available for a user in the web portal, MonÉTS also sends the message to the list of platform endpoints it has saved. 
+4. Internally, a process from ÉTS reads the messages from the queues and saves the platform endpoint to a given student profile inside MonÉTS. (Since the student ID has been saved earlier when registering the device) 
 
-5. Based on the platform endpoint, SNS sends a request containing the message for the notification to FCM.
+5. When a notification is available for a student on the web portal, MonÉTS also creates a request that sends the notifications's content to all SNS platform endpoints it has saved for the given student. 
 
-6. Finally, FCM delivers the message to the given user device where a notification is created and is shown on screen.
+6. Based on the platform endpoint, SNS sends a request containing the message for the notification to FCM.
+
+7. Finally, FCM delivers the message to every device that a student has. A notification is created and is shown on screen.(Shown later if the device isn't connected, etc...)
 
 **Note: This process happens whenever a new token is generated and not only on first login.**
 
