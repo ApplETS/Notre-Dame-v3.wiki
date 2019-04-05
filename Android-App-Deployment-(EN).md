@@ -6,9 +6,9 @@ Currently, the deployment of the beta flavor is done automatically by [Travis-CI
 # [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher)
 # [Google App Signing](https://support.google.com/googleplay/android-developer/answer/7384423)
 
+# The release process
 The release process starts when a commit is made on master. Even the though the process is automated, human intervention is still needed to update the release notes published on the Play Store. The app's release notes are stored [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/app/src/main/play/release-notes). Before committing on master, the release notes and should be changed. If not, the previous release notes will be used. 
 
-# The release process
 Here are the steps done by  [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) and [Travis-CI](https://travis-ci.org/) to release the beta version:
 
 ### Step 1: Commit on master
