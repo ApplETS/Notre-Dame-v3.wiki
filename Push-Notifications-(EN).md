@@ -26,7 +26,7 @@ This feature is nice in theory but how can we get this working on a given device
 
 3. If correctly configured, the platform application is subscribed to a topic that is notified every time a new platform endpoint is created. In this case, the information regarding the endpoint is saved over to a [AWS Simple Queue Service (SQS)](https://aws.amazon.com/sqs) queue.
 
-4. Internally, a process from ÉTS reads the messages from the queues and saves the platform endpoint to a given student profile. (Since the student ID has been saved earlier when registering the device) Thus, when a notification is sent from MonÉTS, it also sends the message to the list of platform endpoints it has saved. 
+4. Internally, a process from ÉTS reads the messages from the queues and saves the platform endpoint to a given student profile inside MonÉTS. (Since the student ID has been saved earlier when registering the device) Thus, when a notification is available for a user in the web portal, MonÉTS also sends the message to the list of platform endpoints it has saved. 
 
 5. Based on the platform endpoint, SNS sends a request containing the message for the notification
 
