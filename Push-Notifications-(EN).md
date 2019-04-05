@@ -28,9 +28,9 @@ This feature is nice in theory but how can we get this working on a given device
 
 4. Internally, a process from ÉTS reads the messages from the queues and saves the platform endpoint to a given student profile inside MonÉTS. (Since the student ID has been saved earlier when registering the device) Thus, when a notification is available for a user in the web portal, MonÉTS also sends the message to the list of platform endpoints it has saved. 
 
-5. Based on the platform endpoint, SNS sends a request containing the message for the notification
+5. Based on the platform endpoint, SNS sends a request containing the message for the notification to FCM.
 
-6. Finally, FCM delivers the message to the given user device where a notification is created and is shown on screen
+6. Finally, FCM delivers the message to the given user device where a notification is created and is shown on screen.
 
 **Note: This process happens whenever a new token is generated and not only on first login.**
 
