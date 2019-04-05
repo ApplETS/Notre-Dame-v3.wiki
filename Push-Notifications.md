@@ -13,11 +13,33 @@ At it's most basic form, MonÉTS acts as a portal for the various services for t
 
 ## Why using AWS SNS
 
-Historically, ÉTSMobile was developped on iOS, Android and Windows Phone. Since handling notifications for 3 different platforms would prove itself difficult since each platforms has it's caveats, it was easier at the time to consider a unified solution that could send a message to the required platform. Even though Windows Phone is no longer developped and solutions like FCM can work on iOS/Android, since ÉTS's system is using SNS internally, if it's not broken, don't fix it!
+Historically, ÉTSMobile was developped on iOS, Android and Windows Phone. Since handling notifications for 3 different platforms would prove itself difficult since each platforms has it's caveats, it was easier at the time to consider a unified solution that could send a message to the required platform. Even though Windows Phone is no longer developped and solutions like FCM can work on iOS/Android, since ÉTS's system is using SNS internally, if it's not broken, don't fix it! :+1:
 
-## Registration flow
+## Device registration flow
 
-This feature is nice in theory but how can we get this working on a given device? It can get a bit difficult to understand at first so below is a high level view explaining the registration flow for Android using FCM. We're assuming that the same process could be applicated to iOS using both APNs and FCM as well.
+This feature is nice in theory but how can we get this working on a given device? It can get a bit difficult to understand at first so below is a high level view explaining the registration flow for Android using FCM. We're assuming that the same process could be applicated to iOS using both APNs and FCM as well. The process is also explained over in the [AWS documentation](https://docs.aws.amazon.com/sns/latest/dg/sns-mobile-application-as-subscriber.html).
 
 "Insert Android Registration flow image here"
 
+
+1. When ÉTSMobile is run for the first time, Firebase generates an ID which identifies and authenticates a given device for the application.
+
+2. Once a user is authenticated into ÉTSMobile, it's FCM Instance ID is sent over AWS SNS where it is being stored to a platform application. A platform endpoint for the device is also created at this time. Personal information not used by AWS can be stored in the platform. In this case, the **student ID** is kept for further usage)
+
+3. If normally configured, the platform application is subscribed to a topic that is notified every time a new platform endpoint is created. In this case, the information regarding the endpoint is saved over to a [AWS Simple Queue Service (SQS)](https://aws.amazon.com/sqs) queue.
+
+4. Internally, a process from ÉTS reads the messages from the queues and saves the platform endpoint to a given student profile. (Since the student ID has been saved earlier when registering the device) Thus, when a notification is sent from MonÉTS, it also sends the message to the list of platform endpoints it has saved. 
+
+5. Based on the platform endpoint, SNS sends a request containing the message for the notification
+
+6. Finally, FCM delivers the message to the given user device where a notification is created and is shown on screen
+
+**Note: This process happens whenever a new token is generated and not only on first login.**
+
+## Implementation
+
+### Android
+
+In order to implement this correctly, you will need the [AWS SNS SDK](https://github.com/aws-amplify/aws-sdk-android) as well as the [Firebase SDK](https://firebase.google.com/docs/android/setup). We're assuming that a [platform application](https://docs.aws.amazon.com/sns/latest/dg/mobile-push-send-register.html) and a Firebase project is also created. Normally a platform application for production and development purposes are created. Please check with ÉTS if that's not the case so they can configure it for you.
+
+It can be hard to get everything right the first time so ÉTSMobile 2.x has an [implementation](https://github.com/ApplETS/ETSMobile-Android2/pull/138) available. Note that some stuff might get deprecated by the time you read this so you might want to search for the things that have been replaced.
