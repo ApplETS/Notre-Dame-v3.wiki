@@ -15,7 +15,8 @@ At it's most basic form, MonÉTS acts as a portal for the various services for t
 | ------------- | --------------------- | 
 | FCM Registration Token   | Token used by FCM to communicate on a given application instance for a device.      |
 | Platform Application     | Application registered on SNS where  the message from MonÉTS will get sent to.      |
-| Platform Endpoint | [ARN](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) used to define a device that will get notifications.                                                                              |
+| Platform Endpoint        | [ARN](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) used to define a device that will get notifications.                                                                     |
+| Data Message             | Message retrieved by FCM but handled by a client app instead of Firebase itself.    |
 
 # Why using AWS SNS
 
@@ -45,7 +46,7 @@ This feature is nice in theory but how can we get this working on a given device
 
 # Message structure
 
-Even though some services might need a payload for sending the message, below is an example of the structure for a message when it is parsed and received in a JSON format:
+Even though some services might need a payload for sending the message. Note that FCM parses a message from SNS as a [data message](https://firebase.google.com/docs/cloud-messaging/concept-options#notifications_and_data_messages). Below is an example of the structure for a message when it is parsed and received in a JSON format:
 
 ```json
 {  
@@ -53,7 +54,7 @@ Even though some services might need a payload for sending the message, below is
    "Id":1234567,
    "NotificationApplicationNom":"Signets",
    "NotificationTexte":"Cours PEP110. Élément «Présence-participation cours 1». Note publiée : 1 sur 1",
-   "Url":"https://signets-ens.etsmtl.ca?portail\u003d12345"
+   "Url":"https://signets-ens.etsmtl.ca?portail\u003d1234567"
 }
 ```
 
@@ -70,3 +71,25 @@ Even though some services might need a payload for sending the message, below is
 In order to implement this correctly, you will need the [AWS SNS SDK](https://github.com/aws-amplify/aws-sdk-android) as well as the [Firebase SDK](https://firebase.google.com/docs/android/setup). We're assuming that a [platform application](https://docs.aws.amazon.com/sns/latest/dg/mobile-push-send-register.html) and a Firebase project are also created. For App|ETS members, a platform application for production and development purposes are available Please check with ÉTS if that's not the case so they can configure it for you.
 
 It can be hard to get everything right the first time so ÉTSMobile 2.x has an [implementation](https://github.com/ApplETS/ETSMobile-Android2/pull/138) available. Note that some stuff might get deprecated by the time you read this so you might want to search for the things that have been replaced.
+
+## MonÉTS
+
+For App|ETS club members, a document is available internally explaining how the notification integration works between MonÉTS and AWS. If lost, you might want to ask directly to the staff over there since they have direct access to the systems.
+
+# Testing
+
+Once you want to verify if everything works correctly, you will probably want to try everything from the AWS console. It is also possible to test a notification in FCM, but it won't simulate the situation as much since a message is going through SNS before going to FCM. This procedure assumes you have access to a AWS console with permissions to SNS. In order to send a test notification:
+
+1. Connect to the AWS console. Go to the SNS section.
+2. Select the platform application corresponding to the application. (For this case, we'll use the development one for the club)
+3. If you device has been successfully registered, you should see it's token alongside it's endpoint ARN.
+4. Select the application and click on "Publish Message".
+5. Since we want to send a message to FCM, select the second option "Custom payload for each delivery protocol". (See the image below for to be sure)
+6. Based on the example message above, put the string below in the text field:
+```json
+{
+  "GCM": "{ \"data\": { \"DossierId\":0, \"Id\":1234567, \"NotificationApplicationNom\":\"Signets\", \"NotificationTexte\":\"Cours PEP110. Élément «Présence-participation cours 3». Note publiée : 1 sur 1\", \"Url\":\"https://signets-ens.etsmtl.ca?portail\u003d1234567\"} }"
+}
+```
+7. Press on "Publish Message"
+8. Enjoy! :tada:
