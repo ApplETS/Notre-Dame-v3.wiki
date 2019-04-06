@@ -10,3 +10,4 @@
 * [Deployment](https://github.com/ApplETS/Notre-Dame/wiki/Android-App-Deployment-(EN))
 ### Multiplatform
 * [Architecture](https://github.com/ApplETS/Notre-Dame/wiki/Project-Architecture-(EN))
+* [Push Notifications](https://github.com/ApplETS/Notre-Dame/wiki/Push-Notifications-(EN))
