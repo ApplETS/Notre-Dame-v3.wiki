@@ -35,6 +35,26 @@ This feature is nice in theory but how can we get this working on a given device
 
 **Note: This process happens whenever a new token is generated and not only on first login.**
 
+# Message structure
+
+Even though some services might need a payload for sending the message, below is an example of the structure for a message when it is parsed and received in a JSON format:
+
+```json
+{  
+   "DossierId":0,
+   "Id":1234567,
+   "NotificationApplicationNom":"Signets",
+   "NotificationTexte":"Cours PEP110. Élément «Présence-participation cours 1». Note publiée : 1 sur 1",
+   "Url":"https://signets-ens.etsmtl.ca?portail\u003d12345"
+}
+```
+
+- `DossierId`: The id of the student. So far, it always returns a 0 value
+- `Id`: The id of the notification itself.
+- `NotificationApplicationNom`: The name of the application that sent the notification. Since MonÉTS acts as a broker, it is normally the name that will appear in the web portal
+- `NotificationTexte`: The actual content of the notification
+- `Url`: The URL which can be used to redirect the user to the content of the notification.
+
 # Implementation
 
 ## Android
