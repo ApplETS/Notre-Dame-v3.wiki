@@ -14,7 +14,7 @@ At it's most basic form, MonÉTS acts as a portal for the various services for t
 | Term          | Definition            |
 | ------------- | --------------------- | 
 | FCM Registration Token   | Token used by FCM to communicate on a given application instance for a device.      |
-| Platform Application     | Application registered on SNS where  the message from MonÉTS will get sent to.   |
+| Platform Application     | Application registered on SNS where  the message from MonÉTS will get sent to.      |
 | Platform Endpoint | [ARN](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) used to define a device that will get notifications.                                                                              |
 
 # Why using AWS SNS
