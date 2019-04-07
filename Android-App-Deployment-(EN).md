@@ -23,6 +23,8 @@ If your are not familiar with Travis, you should take a look at their doc [here]
 
 The `travis.yml` configuration file is located [here](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml). Since the repo also contains the iOS app, a matrix has been specified to run a job for Android and another job for iOS.
 
+During the process, Travis will decrypt secret files.  The passwords are stored as [encrypted environment variables](https://docs.travis-ci.com/user/environment-variables/#encrypting-environment-variables).
+
 ## App Signing
 Before releasing an app to the Play Store, it needs to be signed beforehand. For more information, take a look at the official doc [here](https://developer.android.com/studio/publish/app-signing). This project make use of [App Signing by Google Play](https://developer.android.com/studio/publish/app-signing#app-signing-google-play) which let Google manages our signing key for us. We only to need to sign our app with an upload key. This key is stored in a keystore called `etsm_upload_ks.jks`. The encrypted version is stored [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/encrypted). 
 
@@ -31,6 +33,6 @@ Furthermore, the signing information have been removed from the build files sinc
 ## [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher)
 [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) is a Gradle plugin that let you upload your app and other details to the Play Store. Please start by reading through their doc [here](https://github.com/Triple-T/gradle-play-publisher).
 
-In this project, the configuration for Gradle Publisher is done in the app module [build.gradle](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/build.gradle) file.
+In this project, the configuration for Gradle Publisher is done in the app module's [build.gradle](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/build.gradle) file.
 
 ## Production version
