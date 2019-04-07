@@ -23,7 +23,14 @@ If your are not familiar with Travis, you should take a look at their doc [here]
 
 The `travis.yml` configuration file is located [here](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml). Since the repo also contains the iOS app, a matrix has been specified to run a job for Android and another job for iOS.
 
-## [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher)
-
 ## App Signing
+Before the releasing an app to the Play Store, it needs to be signed beforehand. Fore more information, take a look at the official doc [here](https://developer.android.com/studio/publish/app-signing). With [App Signing by Google Play](https://developer.android.com/studio/publish/app-signing#app-signing-google-play), Google manages our signing key for us. We only to need to sign our app with an upload key. This key is stored in a keystore called `etsm_upload_ks.jks`. The encrypted version is stored [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/encrypted). 
+
+Furthermore, the signing information have been removed from build files since they are sensitive information. Take a look [here](https://developer.android.com/studio/publish/app-signing#secure-shared-keystore) to know how it has been done. To summarize briefly, the signing configuration in the app module [build.gradle](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/build.gradle) refers to properties stored in file called `keystore.properties`. The encrypted version of thie file is located [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/encrypted).
+
+## [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher)
+[Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) is a Gradle plugin that let you upload the your app and other details to the Play Store. Please start by reading through their doc [here](https://github.com/Triple-T/gradle-play-publisher).
+
+In this project, the configuration for Gradle Publisher is done in the app module [build.gradle](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/build.gradle) file.
+
 ## Production version
