@@ -9,7 +9,7 @@ Here are the steps done by  [Gradle Play Publisher](https://github.com/Triple-T/
 ### Step 0: Commit on master
 The process starts when a commit is made to master. 
 
-### Step 1: Run a build
+### Step 1: Start a build
 A build is normally run by Travis according the [travis.yml](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml) file. If the build succeeded, Travis will also execute the deploy block which simply execute the [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/android/scripts/deploy_beta.sh).
 
 ### Step 2: Decrypt secret files
