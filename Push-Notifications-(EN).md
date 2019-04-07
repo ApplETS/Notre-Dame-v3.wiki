@@ -68,13 +68,13 @@ Even though some services might need a payload for sending the message. Note tha
 
 ## Android
 
-In order to implement this correctly, you will need the [AWS SNS SDK](https://github.com/aws-amplify/aws-sdk-android) as well as the [Firebase SDK](https://firebase.google.com/docs/android/setup). We're assuming that a [platform application](https://docs.aws.amazon.com/sns/latest/dg/mobile-push-send-register.html) and a Firebase project are also created. For App|ETS members, a platform application for production and development purposes are available Please check with ÉTS if that's not the case so they can configure it for you.
+In order to implement this correctly, you will need the [AWS SNS SDK](https://github.com/aws-amplify/aws-sdk-android) as well as the [Firebase SDK](https://firebase.google.com/docs/android/setup). We're assuming that a [platform application](https://docs.aws.amazon.com/sns/latest/dg/mobile-push-send-register.html) and a Firebase project are also created. For App|ETS members, a platform application for production and development purposes are available. Please check with ÉTS if that's not the case so they can configure it for you.
 
 It can be hard to get everything right the first time so ÉTSMobile 2.x has an [implementation](https://github.com/ApplETS/ETSMobile-Android2/pull/138) available. Note that some stuff might get deprecated by the time you read this so you might want to search for the things that have been replaced.
 
 ## MonÉTS
 
-For App|ETS club members, a document is available internally explaining how the notification integration works between MonÉTS and AWS. If lost, you might want to ask directly to the staff over there since they have direct access to the systems.
+For App|ETS club members, a document is available internally explaining how the notification integration works between MonÉTS and AWS. If there are some parts that you do not understand, you might want to ask directly your questions over to the staff there since they have direct access to the systems.
 
 # Testing
 
