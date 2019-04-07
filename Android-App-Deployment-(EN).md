@@ -13,10 +13,10 @@ The process starts when a commit is made to master.
 A build is normally run by Travis according the [travis.yml](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml) file. If the build succeeded, Travis will also execute the deploy block which simply execute the [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/android/scripts/deploy_beta.sh).
 
 ### Step 2: Decrypt secret files
-Since the source code is open-source, some files need to be keep secret. They have been encrypted. During a build, Travis will decrypt them and place them where to need to be.
+Since the source code is open-source, some files have been encrypted because they need to be kept secret. During a build, Travis will decrypt them and place them where to need to be.
 
 ### Step 3: Publish on the Play Store
-The [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/android/scripts/deploy_beta.sh) will run the `publishBetaReleaseApk` Gradle command which will deploy the app on the Play Store. After a moment, the update should be available to the users.
+The [deploy_beta.sh script](https://github.com/ApplETS/Notre-Dame/blob/master/android/scripts/deploy_beta.sh) will run the `publishBetaReleaseApk` Gradle command which will deploy the beta version of the app on the Play Store. After a moment, the update should be available to the users.
 
 ## [Travis-CI](https://travis-ci.org/)
 If your are not familiar with Travis, you should take a look at their doc [here](https://docs.travis-ci.com/).
@@ -24,12 +24,12 @@ If your are not familiar with Travis, you should take a look at their doc [here]
 The `travis.yml` configuration file is located [here](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml). Since the repo also contains the iOS app, a matrix has been specified to run a job for Android and another job for iOS.
 
 ## App Signing
-Before the releasing an app to the Play Store, it needs to be signed beforehand. Fore more information, take a look at the official doc [here](https://developer.android.com/studio/publish/app-signing). With [App Signing by Google Play](https://developer.android.com/studio/publish/app-signing#app-signing-google-play), Google manages our signing key for us. We only to need to sign our app with an upload key. This key is stored in a keystore called `etsm_upload_ks.jks`. The encrypted version is stored [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/encrypted). 
+Before releasing an app to the Play Store, it needs to be signed beforehand. For more information, take a look at the official doc [here](https://developer.android.com/studio/publish/app-signing). This project make use of [App Signing by Google Play](https://developer.android.com/studio/publish/app-signing#app-signing-google-play) which let Google manages our signing key for us. We only to need to sign our app with an upload key. This key is stored in a keystore called `etsm_upload_ks.jks`. The encrypted version is stored [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/encrypted). 
 
-Furthermore, the signing information have been removed from build files since they are sensitive information. Take a look [here](https://developer.android.com/studio/publish/app-signing#secure-shared-keystore) to know how it has been done. To summarize briefly, the signing configuration in the app module [build.gradle](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/build.gradle) refers to properties stored in file called `keystore.properties`. The encrypted version of thie file is located [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/encrypted).
+Furthermore, the signing information have been removed from the build files since they are sensitive information. Take a look [here](https://developer.android.com/studio/publish/app-signing#secure-shared-keystore) to know how it has been done. To summarize briefly, the signing configuration in the app module [build.gradle](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/build.gradle) refers to properties stored in file called `keystore.properties`. The encrypted version of this file is located [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/encrypted).
 
 ## [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher)
-[Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) is a Gradle plugin that let you upload the your app and other details to the Play Store. Please start by reading through their doc [here](https://github.com/Triple-T/gradle-play-publisher).
+[Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) is a Gradle plugin that let you upload your app and other details to the Play Store. Please start by reading through their doc [here](https://github.com/Triple-T/gradle-play-publisher).
 
 In this project, the configuration for Gradle Publisher is done in the app module [build.gradle](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/build.gradle) file.
 
