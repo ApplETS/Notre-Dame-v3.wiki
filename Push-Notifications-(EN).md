@@ -58,7 +58,7 @@ Even though some services might need a payload for sending the message. Note tha
 }
 ```
 
-- `DossierId`: The id of the student. So far, it always returns a 0 value
+- `DossierId`: The id of the student. So far, it always returns a value of 0
 - `Id`: The id of the notification itself.
 - `NotificationApplicationNom`: The name of the application that sent the notification. Since MonÉTS acts as a broker, it is normally the name that will appear in the web portal
 - `NotificationTexte`: The actual content of the notification
