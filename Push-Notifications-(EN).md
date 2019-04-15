@@ -30,7 +30,7 @@ This feature is nice in theory but how can we get this working on a given device
 
 1. When ÉTSMobile is run for the first time, Firebase generates a [registration token](https://firebase.google.com/docs/cloud-messaging/android/client#sample-register) which identifies and authenticates a given device for the application.
 
-2. Once a user is authenticated into ÉTSMobile, the registration token is sent over AWS SNS where it is being stored to a platform application. A platform endpoint for the device is also created at this time. Personal information not used by AWS can be stored in the platform. In this case, the **student ID** is kept for further usage)
+2. Once a user is authenticated into ÉTSMobile, the registration token is sent over AWS SNS where it is being stored to a platform application. A platform endpoint for the device is also created at this time. Personal information not used by AWS can be stored in the platform. (In this case, the **student ID** is kept for further usage)
 
 3. If correctly configured, the platform application notifies a topic with a message that contains it's information everytime a platform endpoint is created, modified, and deleted. A [AWS Simple Queue Service (SQS)](https://aws.amazon.com/sqs) queue is subscribed to the topic and thus saves the message for further usage.
 
