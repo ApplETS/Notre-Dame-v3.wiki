@@ -1,7 +1,5 @@
-This document is a WIP.
-
 ## What do I have to do to publish a new version of ÉTSMobile bêta?
-Not much. Currently, the deployment of the beta flavor is done automatically by [Travis-CI](https://travis-ci.org/) and [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher). The release process starts when a commit is made on master. Even though the process is automated, human intervention is still and only needed to update the release notes published on the Play Store. The app's release notes are stored [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/app/src/main/play/release-notes). Before committing on master, the release notes and should be changed. If not, the previous release notes will be used. 
+Not much. Currently, the deployment of the beta version is done automatically by [Travis-CI](https://travis-ci.org/) and [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher). The release process starts when a commit is made on master. Even though the process is automated, human intervention is still and only needed to update the release notes published on the Play Store. The app's release notes are stored [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/app/src/main/play/release-notes). Before committing on master, the release notes and should be changed. If not, the previous release notes will be used. 
 
 ## Steps done by Gradle Play Publisher and Travis-CI
 Here are the steps done by  [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) and [Travis-CI](https://travis-ci.org/) to release the beta version:
@@ -23,16 +21,26 @@ If your are not familiar with Travis, you should take a look at their doc [here]
 
 The `travis.yml` configuration file is located [here](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml). Since the repo also contains the iOS app, a matrix has been specified to run a job for Android and another job for iOS.
 
-During the process, Travis will decrypt secret files.  The passwords are stored as [encrypted environment variables](https://docs.travis-ci.com/user/environment-variables/#encrypting-environment-variables).
+Moreoever, during the process, Travis will decrypt secret files.  The passwords are stored as [encrypted environment variables](https://docs.travis-ci.com/user/environment-variables/#encrypting-environment-variables).
 
 ## App Signing
-Before releasing an app to the Play Store, it needs to be signed beforehand. For more information, take a look at the official doc [here](https://developer.android.com/studio/publish/app-signing). This project make use of [App Signing by Google Play](https://developer.android.com/studio/publish/app-signing#app-signing-google-play) which let Google manages our signing key for us. We only to need to sign our app with an upload key. This key is stored in a keystore called `etsm_upload_ks.jks`. The encrypted version is stored [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/encrypted). 
+Before an app can be released to the Play Store, it needs to be signed. For more information, take a look at the official doc [here](https://developer.android.com/studio/publish/app-signing). This project make use of [App Signing by Google Play](https://developer.android.com/studio/publish/app-signing#app-signing-google-play) which let Google manages our signing key for us. We simply need to sign our app with an upload key. This key is stored in a keystore called `etsm_upload_ks.jks`. The encrypted version is stored [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/encrypted). 
 
 Furthermore, the signing information have been removed from the build files since they are sensitive information. Take a look [here](https://developer.android.com/studio/publish/app-signing#secure-shared-keystore) to know how it has been done. To summarize briefly, the signing configuration in the app module [build.gradle](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/build.gradle) refers to properties stored in file called `keystore.properties`. The encrypted version of this file is located [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/encrypted).
 
 ## [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher)
 [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) is a Gradle plugin that let you upload your app and other details to the Play Store. Please start by reading through their doc [here](https://github.com/Triple-T/gradle-play-publisher).
 
-In this project, the configuration for Gradle Publisher is done in the app module's [build.gradle](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/build.gradle) file.
+In this project, the configuration for Gradle Play Publisher is done in the app module's [build.gradle](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/build.gradle) file.
+
+At the moment, Gradle Play Publisher has only set been for the beta flavor.
+
+## How do I deploy manually?
+Here are to steps :
+1. Make sure you have access to the encrypted files's passwords and the [Play Console](https://developer.android.com/distribute/console).  
+2. Decrypt the files and move them to the right directory. Check the [travis.yml](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml) file and the script to know how it is done. 
+3. Bump the `versionCode`. It should be higher than the `versionCode` of the last APK uploaded otherwise the new APK will be refused.
+4. Next, you need to tell Android Studio to generate a signed APK. Follow the official instructions [here](https://developer.android.com/studio/publish/app-signing#sign_release).
+5. Publish the APK on the Play Store. Follow in instructions [here](https://support.google.com/googleplay/android-developer/answer/7159011) to know how.
 
 ## Production version
