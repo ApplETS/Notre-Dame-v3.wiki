@@ -36,8 +36,8 @@ In this project, the configuration for Gradle Play Publisher is done in the app 
 At the moment, Gradle Play Publisher has only set been for the beta flavor.
 
 ## How do I deploy manually?
-Here are to steps :
-1. Make sure you have access to the encrypted files's passwords and the [Play Console](https://developer.android.com/distribute/console).  
+Here are to steps for deploying the app without relying on Travis CI or Gradle Play Publisher :
+1. In order to start, you need to have the encrypted files's passwords which are kept by App|ETS and only members should be able to access them. Furthermore, you also need access to the university's Play Store account. 
 2. Decrypt the files and move them to the right directory. Check the [travis.yml](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml) file and the script to know how it is done. 
 3. Bump the `versionCode`. It should be higher than the `versionCode` of the last APK uploaded otherwise the new APK will be refused.
 4. Next, you need to tell Android Studio to generate a signed APK. Follow the official instructions [here](https://developer.android.com/studio/publish/app-signing#sign_release).
