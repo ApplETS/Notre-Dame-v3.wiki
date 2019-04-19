@@ -37,10 +37,16 @@ At the moment, Gradle Play Publisher has only set been for the beta flavor.
 
 ## How do I deploy manually?
 You shouln't have to deploy manually, but if needed, here are to steps for deploying the app without relying on Travis CI or Gradle Play Publisher :
-1. In order to start, you need to have the encrypted files's passwords which are kept by App|ETS and only members should be able to access them. Furthermore, you also need access to the university's Play Store account. 
-2. Decrypt the files and move them to the right directory. Check the [travis.yml](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml) file and the script to know how it is done. You should also be aware that if you enter the passwords on the command line, someone could look at your terminal window history or list of running processes, get the password, and then have access to password that you have typed.
+1. In order to start, you need to access to the encrypted files's passwords. They are kept by App|ETS because only members should be able to access them. Furthermore, you also need to have access to the university's Play Store account. 
+2. Decrypt the files and move them to the right directory. Check the [travis.yml](https://github.com/ApplETS/Notre-Dame/blob/master/.travis.yml) file and the script to know how it is done. You should be aware that if you enter the passwords on the command line, someone could look at your terminal window history or list of running processes, get the password, and then have access to password that you have typed.
 3. Bump the `versionCode`. It should be higher than the `versionCode` of the last APK uploaded otherwise the new APK will be refused.
 4. Next, you need to tell Android Studio to generate a signed APK. Follow the official instructions [here](https://developer.android.com/studio/publish/app-signing#sign_release).
-5. Publish the APK on the Play Store. Follow in instructions [here](https://support.google.com/googleplay/android-developer/answer/7159011) to know how.
+5. Publish the APK on the Play Store. Follow the instructions [here](https://support.google.com/googleplay/android-developer/answer/7159011) to know how.
 
 ## Production version
+At the moment, nothing have been configured to automate the deployment process of the production version.
+
+#### How it was done for the [second version of ÉTSMobile](https://github.com/ApplETS/ETSMobile-Android2)
+First of all, the things described above which was done manually. For example, API keys was set manually and files such as `google-services.json` was added manually. 
+
+The process is now much faster and less error-prone.
