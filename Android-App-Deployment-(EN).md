@@ -56,7 +56,7 @@ First of all, the things described above was done manually. For example, API key
 Moreover, the members of App|ETS wasn't allowed to deploy the production version to the Play Store. To do so, an email has to be sent to a member of the [sTI](https://www.etsmtl.ca/services/sti/) which are the IT staff of the university. They own the Google Play account and manage various web services from which the app fetches the data from. The email sent would include details such as the release notes and the APK. 
 
 ### Ideas
-Even though App|ETS are not allowed to deploy the production version, the process can still be automated. Here are some ideas below:
+Even though App|ETS members are not allowed to deploy the production version, the process can still be automated. Here are some ideas below:
 #### Trigger the deployment with a tag
 In the deploy block of the Travis configuration, check for a tag. If the condition is verified, build the production version of the app in release mode. Check [here](https://developer.android.com/studio/build/building-cmdline) to know to do it from the command line.
 
