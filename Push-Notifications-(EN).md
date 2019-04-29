@@ -5,7 +5,7 @@ Notifications for ÉTSMobile are handled through a mix of the following services
 - [Firebase Cloud Messaging (FCM)](https://firebase.google.com/products/cloud-messaging)
 - [Apple Push Notification Service (APNs)](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/APNSOverview.html)
 
-![Notification flow image](https://github.com/ApplETS/Notre-Dame/blob/master/docs/images/notifications_base_flow.png)
+![Notification flow image](https://github.com/ApplETS/ETSMobile-Notifications-Android/blob/master/docs/images/notifications_base_flow.png)
 
 At it's most basic form, MonÉTS acts as a portal for the various services for the students in ÉTS. Students can receive notifications as well from this service. To do so, when a notification is received in MonÉTS, the service saves it in it's web application but also sends it through AWS SNS. SNS then sends the message to the user's device based on it's platform. 
 
@@ -26,7 +26,7 @@ Historically, ÉTSMobile was developped on iOS, Android and Windows Phone. Becau
 
 This feature is nice in theory but how can we get this working on a given device? It can get a bit difficult to understand at first so below is a high level view explaining the registration flow for Android using FCM. We're assuming that the same process could be applicated to iOS using both APNs and FCM as well. The process is also explained over in the [AWS documentation](https://docs.aws.amazon.com/sns/latest/dg/sns-mobile-application-as-subscriber.html).
 
-![Notification registration and retrivement FCM](https://github.com/ApplETS/Notre-Dame/blob/master/docs/images/notification_registration_retrievement.png)
+![Notification registration and retrivement FCM](https://github.com/ApplETS/ETSMobile-Notifications-Android/blob/master/docs/images/notification_registration_retrievement.png)
 
 1. When ÉTSMobile is run for the first time, Firebase generates a [registration token](https://firebase.google.com/docs/cloud-messaging/android/client#sample-register) which identifies and authenticates a given device for the application.
 
