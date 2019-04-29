@@ -72,6 +72,8 @@ In order to implement this correctly, you will need the [AWS SNS SDK](https://gi
 
 It can be hard to get everything right the first time so ÉTSMobile 2.x has an [implementation](https://github.com/ApplETS/ETSMobile-Android2/pull/138) available. Note that some stuff might get deprecated by the time you read this so you might want to search for the things that have been replaced.
 
+Moreover, the implementation has been extracted to the following library: https://github.com/ApplETS/ETSMobile-Notifications-Android
+
 ## MonÉTS
 
 For App|ETS club members, a document is available internally explaining how the notification integration works between MonÉTS and AWS. If there are some parts that you do not understand, you might want to ask directly your questions over to the staff there since they have direct access to the systems.
