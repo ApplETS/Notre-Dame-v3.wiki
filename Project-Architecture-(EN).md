@@ -23,7 +23,7 @@ A [viewModelScope](https://android.googlesource.com/platform/frameworks/support/
 </details>
 
 ## UseCase
-Use cases define the operations that the app needs. Each use case has a single task responsability and should expose a single method that, when called, retrieve data from Repository modules, process it and return it to the `ViewModel`s. Use cases implement the [invoke operator](https://kotlinlang.org/docs/reference/operator-overloading.html#invoke), so that the classes can be called as functions. Use cases avoid God `ViewModel`s, because the since `ViewModel`s will only execute use cases. 
+Use cases define the operations that the app needs. Each use case has a single task responsability and should expose a single method that, when called, retrieve data from Repository modules, process it and return it to the `ViewModel`s. Use cases implement the [invoke operator](https://kotlinlang.org/docs/reference/operator-overloading.html#invoke), so that the classes can be called as functions. Use cases avoid God `ViewModel`s, since `ViewModel`s will only execute use cases. 
 
 Furthermore, use cases depends only from repositories and/or other use cases.
 
