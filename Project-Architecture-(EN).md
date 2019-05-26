@@ -23,11 +23,11 @@ A [viewModelScope](https://android.googlesource.com/platform/frameworks/support/
 </details>
 
 ## UseCase
-Use cases define the operations that the app needs. To do so, they retrieve data from Repository modules, process it and return it to the `ViewModel`s. Use cases avoid God `ViewModel`s, because the since `ViewModel`s will only execute Use cases. 
+Use cases define the operations that the app needs. Each use case has a single task responsability and should expose a single method that, when called, retrieve data from Repository modules, process it and return it to the `ViewModel`s. Use cases implement the [invoke operator](https://kotlinlang.org/docs/reference/operator-overloading.html#invoke), so that the classes can be called as functions. Use cases avoid God `ViewModel`s, because the since `ViewModel`s will only execute use cases. 
 
 Furthermore, use cases depends only from repositories and/or other use cases.
 
-Finally, each use case has a single task responsability. The name should be meaningful and starts with an action verb. For example, an use case that fetches the current session should have a name like the following:  `FetchCurrentSessionUseCase`. 
+Finally, the name should be meaningful and starts with an action verb. For example, an use case that fetches the current session should have a name like the following:  `FetchCurrentSessionUseCase`. 
 
 Here is video that talks a little bit about use cases : https://youtu.be/Sy6ZdgqrQp0?t=1102
 
@@ -77,7 +77,7 @@ Resource.loading(myData)
 ```
 
 ## DB
-The database module uses [SQLDelight](https://github.com/square/sqldelight) to persist the app's data. The library let you write write SQL statements from which their Gradle plugin will generate APIs to run your queries. Please refer to their documentation for more information.
+The database module uses [SQLDelight](https://github.com/square/sqldelight) to persist the app's data. The library let you write SQL statements from which their Gradle plugin will generate APIs to run your queries. Please refer to their documentation for more information.
 
 ## API
 https://ktor.io/clients/http-client/multiplatform.html
