@@ -22,6 +22,15 @@ A [viewModelScope](https://android.googlesource.com/platform/frameworks/support/
 
 </details>
 
+## UseCase
+Use cases define the operations that the app needs. To do so, they retrieve data from Repository modules, process it and return it to the `ViewModel`s. Use cases avoid God `ViewModel`s, because the since `ViewModel`s will only execute Use cases. 
+
+Furthermore, use cases depends only from repositories and/or other use cases.
+
+Finally, each use case has a single task responsability. The name should be meaningful and starts with an action verb. For example, an use case that fetches the current session should have a name like the following:  `FetchCurrentSessionUseCase`. 
+
+Here is video that talks a little about use cases : https://youtu.be/Sy6ZdgqrQp0?t=1102
+
 ## Repository
 The repository module implements the [repository pattern](https://commonsware.com/AndroidArch/previews/the-repository-pattern). The repository module serves as a clean API so that that the rest of the app can retrieve data easily. It acts as a mediator for between the `DB` and the `API` modules. The module handle data operations by using [Coroutines Suspend Functions](https://kotlinlang.org/docs/reference/coroutines/composing-suspending-functions.html).
 
