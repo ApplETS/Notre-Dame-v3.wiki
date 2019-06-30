@@ -22,12 +22,18 @@ A [viewModelScope](https://android.googlesource.com/platform/frameworks/support/
 
 </details>
 
+#### Ok, the `ViewModel` exposes `Channel`s. How does can the user consumes them?
+#### Android
+We convert the `Channel` by calling `toLiveData`. Check out the implementation [here](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/src/main/kotlin/ca/etsmtl/applets/etsmobile/extension/ReceiveChannelExt.kt).
+
+### iOS 
+
 ## UseCase
 Use cases define the operations that the app needs. Each use case has a single task responsability and should expose a single method that, when called, retrieve data from Repository modules and/or other use cases, process it and return it to the `ViewModel`s. Use cases implement the [invoke operator](https://kotlinlang.org/docs/reference/operator-overloading.html#invoke), so that the classes can be called as functions. Use cases avoid God `ViewModel`s, since `ViewModel`s will only execute use cases. 
 
 Finally, the name should be meaningful and starts with an action verb. For example, an use case that fetches the current session should have a name like the following:  `FetchCurrentSessionUseCase`. 
 
-Here is video that talks a little bit about use cases : https://youtu.be/Sy6ZdgqrQp0?t=1102
+Here is video that talks a little bit about use cases: https://youtu.be/Sy6ZdgqrQp0?t=1102
 
 ## Repository
 The repository module implements the [repository pattern](https://commonsware.com/AndroidArch/previews/the-repository-pattern). The repository module serves as a clean API so that that the rest of the app can retrieve data easily. It acts as a mediator for between the `DB` and the `API` modules. The module handle data operations by using [Coroutines Suspend Functions](https://kotlinlang.org/docs/reference/coroutines/composing-suspending-functions.html).
@@ -75,7 +81,7 @@ Resource.loading(myData)
 ```
 
 ## DB
-The shared module has interfaces that contains suspend functions. Here is an example of interface :
+The shared module has interfaces that contains suspend functions. Here is an example of interface:
 ```kotlin
 interface DashboardCardDatabase {
     suspend fun dashboardCards(): ReceiveChannel<List<DashboardCard>>
