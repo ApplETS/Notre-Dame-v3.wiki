@@ -109,7 +109,7 @@ class DashboardCardDatabaseImpl @Inject constructor(
     ...
 }
 ```
-For reference, here it's  the dao:
+For reference, here it's the DAO for the actual Room database:
 ```kotlin
 @Dao
 interface DashboardCardDao {
