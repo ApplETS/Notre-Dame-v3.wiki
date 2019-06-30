@@ -68,7 +68,7 @@ The repository creates and returns a [Coroutine Channel](https://kotlinlang.org/
 Here are the operations that are generally done by the repository module:
 1. The process starts when the rest of the app calls-in the repository.
 2. The repository starts by calling the DB module which will fetch the data stored in the DB.
-3. The DB module exposes suspend functions. Each function used to query data returns a `ReceiveChannel` so that they can be observed. This allows the `ReceiveChannel` to be updated automatically whenever the related data change in the database.
+3. The DB module exposes suspend functions. Each function used to query data returns a `ReceiveChannel` so that it can be observed. This allows the `ReceiveChannel` to be updated automatically whenever the related data change in the database.
 4. The query finishes and the channel is updated with cached data and a "loading" status. The app should have displayed a loading state by now.
 5. The repository calls the API module to start fetching data from the webservice.
 6. The webservice returns a response. If the call succeeded, the repository updates the DB with the new data. The `Channel` is also updated with a "success status" and new data coming from the DB. If the call failed, the `Channel` is updated with a "failure" status.
