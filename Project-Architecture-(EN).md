@@ -119,6 +119,7 @@ interface DashboardCardDao {
     ...
 }
 ```
+Take note that the method `getAll` returns a `Flowable` which is part of [RxJava](https://github.com/ReactiveX/RxJava). We need to return a `Flowable` because Room can't return a `Channel` at the moment. The `Flowable` is simply converted to a `Channel` afterwards by calling `openSubscription()`.
 
 ## API
 This projects uses [Ktor](https://ktor.io/) to make API calls. The HTTP Client supports several platforms using the experimental multiplatform support of Kotlin.
