@@ -22,11 +22,12 @@ A [viewModelScope](https://android.googlesource.com/platform/frameworks/support/
 
 </details>
 
-#### Ok, the `ViewModel` exposes `Channel`s. How does can the user consumes them?
+#### Ok, the `ViewModel` exposes `Channel`s. How can the user consumes them?
 #### Android
 We convert the `Channel` by calling `toLiveData`. Check out the implementation [here](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/src/main/kotlin/ca/etsmtl/applets/etsmobile/extension/ReceiveChannelExt.kt).
 
-### iOS 
+#### iOS 
+First and foremost, iOS needs to implements a scope on its' side. Then, in order to be able to consumes `Channel`s, iOS needs to converts them into callbacks.
 
 ## UseCase
 Use cases define the operations that the app needs. Each use case has a single task responsability and should expose a single method that, when called, retrieve data from Repository modules and/or other use cases, process it and return it to the `ViewModel`s. Use cases implement the [invoke operator](https://kotlinlang.org/docs/reference/operator-overloading.html#invoke), so that the classes can be called as functions. Use cases avoid God `ViewModel`s, since `ViewModel`s will only execute use cases. 
