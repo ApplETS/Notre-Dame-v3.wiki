@@ -75,7 +75,50 @@ Resource.loading(myData)
 ```
 
 ## DB
-The database module uses [SQLDelight](https://github.com/square/sqldelight) to persist the app's data. The library let you write SQL statements from which their Gradle plugin will generate APIs to run your queries. Please refer to their documentation for more information.
+The shared module has interfaces that contains suspend functions. Here is an example of interface :
+```kotlin
+interface DashboardCardDatabase {
+    suspend fun dashboardCards(): ReceiveChannel<List<DashboardCard>>
+    ...
+}
+```
+
+An instance can then be passed to the repository's constructor like so:
+```kotlin
+class DashboardCardRepository @Inject constructor(private val database: DashboardCardDatabase) {
+    suspend fun dashboardCards(): ReceiveChannel<List<DashboardCard>> {
+        return withContext(EtsMobileDispatchers.IO) {
+            database.dashboardCards()
+        }
+    }
+
+    ...
+}
+```
+Each platform needs to implement the interface. For example, Android makes use of [Room](https://developer.android.com/topic/libraries/architecture/room) to implement the methods.
+```kotlin
+class DashboardCardDatabaseImpl @Inject constructor(
+    private val dao: DashboardCardDao
+) : DashboardCardDatabase {
+    override suspend fun dashboardCards(): ReceiveChannel<List<DashboardCard>> {
+        return dao.getAll().map {
+            it.toDashboardCards()
+        }.openSubscription()
+    }
+
+    ...
+}
+```
+For reference, here it's  the dao:
+```kotlin
+@Dao
+interface DashboardCardDao {
+    @Query("SELECT * FROM dashboardcardentity ORDER BY position")
+    fun getAll(): Flowable<List<DashboardCardEntity>>
+
+    ...
+}
+```
 
 ## API
-https://ktor.io/clients/http-client/multiplatform.html
+This projects uses [Ktor](https://ktor.io/) to make API calls. The HTTP Client supports several platforms using the experimental multiplatform support of Kotlin.
