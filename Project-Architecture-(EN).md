@@ -16,18 +16,36 @@ The project has three main modules:
 
 The view has a reference to its `ViewModel` but the `ViewModel` has no information about the `View`. A `ViewModel` must never reference a view. 
 
+### [CoroutineScope](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-scope/)
+The base class `ViewModel` expects an actual [CoroutineScope](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-scope/) from each platform.
+```kotlin
+expect open class ViewModel() {
+    val scope: CoroutineScope
+}
+```
 <details><summary>Android</summary>
 
 A [viewModelScope](https://android.googlesource.com/platform/frameworks/support/+/androidx-master-dev/lifecycle/viewmodel/ktx/src/main/java/androidx/lifecycle/ViewModel.kt#34) extension is available for the [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel) class. We can use it to launch coroutines inside our `ViewModel`s.
 
 </details>
+<details><summary>iOS</summary>
 
-#### Ok, the `ViewModel` exposes `Channel`s. How can the user consumes them?
-#### Android
+TBD
+
+</details>
+
+### How can the user consume `Channel`s?
+<details><summary>Android</summary>
+
 We convert the `Channel` by calling `toLiveData`. Check out the implementation [here](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/src/main/kotlin/ca/etsmtl/applets/etsmobile/extension/ReceiveChannelExt.kt).
 
-#### iOS 
-First and foremost, iOS needs to implements a scope on its' side. Then, in order to be able to consumes `Channel`s, iOS needs to converts them into callbacks.
+</details>
+
+<details><summary>iOS</summary>
+
+You can't consume them from Swift. In order to be able to consumes `Channel`s, an idea would be to convert them into [callbacks](https://en.wikipedia.org/wiki/Callback_(computer_programming)). Consume each value emitted by the `Channel` by calling the callback with it.
+
+</details>
 
 ## UseCase
 Use cases define the operations that the app needs. Each use case has a single task responsability and should expose a single method that, when called, retrieve data from Repository modules and/or other use cases, process it and return it to the `ViewModel`s. Use cases implement the [invoke operator](https://kotlinlang.org/docs/reference/operator-overloading.html#invoke), so that the classes can be called as functions. Use cases avoid God `ViewModel`s, since `ViewModel`s will only execute use cases. 
