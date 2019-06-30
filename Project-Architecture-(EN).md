@@ -15,7 +15,7 @@ The project has three main modules:
 | [shared](https://github.com/ApplETS/Notre-Dame/tree/master/shared) | The [shared](https://github.com/ApplETS/Notre-Dame/tree/master/shared) module contains common code used by the [android](https://github.com/ApplETS/Notre-Dame/tree/master/android) module and the [ios](https://github.com/ApplETS/Notre-Dame/tree/master/ios) module. To access platform APIs, the code in this module make use of the [expect/actual mechanism](https://kotlinlang.org/docs/reference/platform-specific-declarations.html) provided by Kotlin. The code in this module also rely on multiplatform libraries such as [Ktor](https://ktor.io/) and [Kotlin Coroutines](https://kotlinlang.org/docs/reference/coroutines-overview.html). |
 
 ## Architecture Diagram</summary>
-![](https://github.com/ApplETS/Notre-Dame/blob/master/docs/images/architecture_multiplatform.png)
+![](https://github.com/ApplETS/Notre-Dame/blob/master/docs/images/architecture_multiplatform.png?raw=true)
 
 ## ViewModel
 `ViewModel`s retrieve the necessary data, applies the UI logic and then exposes relevant data for the view to consume. `ViewModel`s expose streams of events to which the Views can bind to. The views also notify the `ViewModels` about different actions. In this project, `ViewModel`s expose [Coroutines Channels](https://kotlinlang.org/docs/reference/coroutines/channels.html) to the View.
