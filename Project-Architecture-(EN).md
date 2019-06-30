@@ -12,7 +12,7 @@ The project has three main modules:
 |---------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 | [android](https://github.com/ApplETS/Notre-Dame/tree/master/android) 	| The [android](https://github.com/ApplETS/Notre-Dame/tree/master/android) module contains code used for the Android app.                                                                                                                                                                                                                                            	|
 | [ios](https://github.com/ApplETS/Notre-Dame/tree/master/ios)    	| The [ios](https://github.com/ApplETS/Notre-Dame/tree/master/ios) module contains code used for the iOS app.                                                                                                                                                                                                                                                   	|
-| [shared](https://github.com/ApplETS/Notre-Dame/tree/master/shared)  	| The [shared](https://github.com/ApplETS/Notre-Dame/tree/master/shared) module contains common code used by the [android](https://github.com/ApplETS/Notre-Dame/tree/master/android) module and the [ios](https://github.com/ApplETS/Notre-Dame/tree/master/ios) module. To access platform APIs, the code in this module make use of the [expect/actual mechanism](https://kotlinlang.org/docs/reference/platform-specific-declarations.html) provided by Kotlin. The code in this module rely on multiplatform libraries such as [SQLDelight](https://github.com/square/sqldelight) and [Kotlin Coroutines](https://kotlinlang.org/docs/reference/coroutines-overview.html). 	|
+| [shared](https://github.com/ApplETS/Notre-Dame/tree/master/shared)  	| The [shared](https://github.com/ApplETS/Notre-Dame/tree/master/shared) module contains common code used by the [android](https://github.com/ApplETS/Notre-Dame/tree/master/android) module and the [ios](https://github.com/ApplETS/Notre-Dame/tree/master/ios) module. To access platform APIs, the code in this module make use of the [expect/actual mechanism](https://kotlinlang.org/docs/reference/platform-specific-declarations.html) provided by Kotlin. The code in this module also rely on multiplatform libraries such as [Ktor](https://ktor.io/) and [Kotlin Coroutines](https://kotlinlang.org/docs/reference/coroutines-overview.html). 	|
 
 ## Architecture Diagram</summary>
 ![](https://github.com/ApplETS/Notre-Dame/blob/master/docs/images/architecture_multiplatform.png)
@@ -40,7 +40,7 @@ TBD
 
 </details>
 
-### How can the user consume `Channel`s?
+### How can we consume `Channel`s?
 <details><summary>Android</summary>
 
 We convert the `Channel` by calling `toLiveData`. Check out the implementation [here](https://github.com/ApplETS/Notre-Dame/blob/master/android/app/src/main/kotlin/ca/etsmtl/applets/etsmobile/extension/ReceiveChannelExt.kt).
@@ -49,7 +49,7 @@ We convert the `Channel` by calling `toLiveData`. Check out the implementation [
 
 <details><summary>iOS</summary>
 
-You can't consume them from Swift. In order to be able to consumes `Channel`s, an idea would be to convert them into [callbacks](https://en.wikipedia.org/wiki/Callback_(computer_programming)). Consume each value emitted by the `Channel` by calling the callback with it.
+You can't consume them from Swift. In order to be able to consume `Channel`s, an idea would be to convert them into [callbacks](https://en.wikipedia.org/wiki/Callback_(computer_programming)). Consume each value emitted by the `Channel` by calling the callback with it.
 
 </details>
 
@@ -106,7 +106,7 @@ Resource.loading(myData)
 ```
 
 ## DB
-The shared module has interfaces that contains suspend functions. Here is an example of interface:
+The shared module has interfaces that contains suspend functions. Here is an example of an interface:
 ```kotlin
 interface DashboardCardDatabase {
     suspend fun dashboardCards(): ReceiveChannel<List<DashboardCard>>
@@ -154,3 +154,13 @@ Take note that the method `getAll` returns a `Flowable` which is part of [RxJava
 
 ## API
 This projects uses [Ktor](https://ktor.io/) to make API calls. The HTTP Client supports several platforms using the experimental multiplatform support of Kotlin.
+
+## Addendum
+### Coroutines in Kotlin/Native
+You should be aware of [Kotlin/Native](https://kotlinlang.org/docs/reference/native-overview.html)'s concurrency model when working with coroutines in [Kotlin/Native](https://kotlinlang.org/docs/reference/native-overview.html).
+
+Kotlin/Native's concurrency model is different from the JVM one. 
+
+For more information, check out one of the following :
+* Concurrency in Kotlin/Native - A document in the kotlin-native's GitHub repo
+* https://www.youtube.com/watch?v=nw6YTfEyfO0 - A talk by Nikolay Igotti during KotlinConf 2018
