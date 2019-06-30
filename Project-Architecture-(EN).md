@@ -1,5 +1,11 @@
 ### This document is a WIP.
 
+## Introduction
+The app was initially planned to have two different code base: one for Android and one for iOS. However, the Android app progressed much faster than the iOS app. As a result, we have already released a beta version of the Android app. You can [download it from the Play Store](https://play.google.com/store/apps/details?id=ca.etsmtl.applets.etsmobile.beta). Most of the code is based on Android specific components and libraries. If you are interested, you can check out the architecture [here](https://github.com/ApplETS/Notre-Dame/wiki/Architecture-(EN)) for more information. 
+
+It has then be decided to migrate the project to [Kotlin Multiplatform](https://kotlinlang.org/docs/reference/multiplatform.html), so that code can shared between the two platforms and help the iOS app progress at a much faster rate. The goal is to be able to share code between the two platforms and replace most of the initial Android source code (except the UI stuff) with the new shared code, so that less code have to be maintained. 
+
+## The Modules
 The project has three main modules: 
 
 | Module  	| Description                                                                                                                                                                                                                                                                                          	|
