@@ -23,3 +23,9 @@ internal class NsQueueDispatcher(private val dispatchQueue: dispatch_queue_t) : 
 ```
 
 This makes use of the main queue to run your code.
+
+## References
+* [Concurrency in Kotlin/Native (JetBrains/kotlin-native)](https://github.com/JetBrains/kotlin-native/blob/master/CONCURRENCY.md)
+* [KotlinConf 2018 - Kotlin/Native Concurrency Model (Nikolay Igotti)](https://www.youtube.com/watch?v=nw6YTfEyfO0)
+* [Kotlin Multiplatform for iOS Developers (Ben Whitley)](https://www.infoq.com/articles/kotlin-multiplatform-ios-developers/)
+* [Kotlin/Native (Stranger) Threads (Kevin Galligan)](https://medium.com/@kpgalligan/kotlin-native-stranger-threads-c0cf0e0fb847)
