@@ -10,7 +10,7 @@ As a result, in [Kotlin/Native](https://kotlinlang.org/docs/reference/native-ove
 
 ## Global Variables
 
-- Unmarked global variables can be only accessed from the main thread (the thread *Kotlin/Native*runtime was first initialized), if other thread access such a global, [IncorrectDereferenceException](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native/-incorrect-dereference-exception/index.html) is thrown 
+- Unmarked global variables can be only accessed from the main thread (the thread *Kotlin/Native* runtime was first initialized), if other thread access such a global, [IncorrectDereferenceException](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native/-incorrect-dereference-exception/index.html) is thrown 
 - A global variable marked with the [ThreadLocal](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native.concurrent/-thread-local/index.html) annotation make it remains mutable, but every thread will have its own copy of the object, so changes in one thread are not reflected in another.
 - A global variable marked with [SharedImmutable](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native.concurrent/-shared-immutable/index.html) is sharable between threads, but it becomes frozen
 
@@ -44,10 +44,18 @@ internal class NsQueueDispatcher(private val dispatchQueue: dispatch_queue_t) : 
 
 This makes use of the main queue to run your code. This could cause some jank in your UI. For example, as mentioned in this [Stack Overflow post](https://stackoverflow.com/questions/55550113/json-serialization-freezes-the-ui), fetching some data from could freeze your UI because, even though the network call is done on a background thread by the network library, the JSON parsing would be performed on the main thread.
 
+## Worker
+
+Kotlin/Native offers the concept of [Worker](https://github.com/JetBrains/kotlin-native/blob/master/runtime/src/main/kotlin/kotlin/native/concurrent/Worker.kt) that let you submit jobs to a queue that will be performed on threads. Each [Worker](https://github.com/JetBrains/kotlin-native/blob/master/runtime/src/main/kotlin/kotlin/native/concurrent/Worker.kt) has its own state, but can share immutable data. An object belonging to a worker can be disconnected and connected to another worker. In other, a worker can transfer the ownership of a mutable Kotlin object to another worker. 
+
+It might be worth taking a look at [coroutineworker](https://github.com/Autodesk/coroutineworker), a library made by Autodesk which offers Kotlin Coroutine-based worker for native.
+
 ## References
 * [Concurrency in Kotlin/Native (JetBrains/kotlin-native)](https://github.com/JetBrains/kotlin-native/blob/master/CONCURRENCY.md)
+* [coroutineworker (Autodesk)](https://github.com/Autodesk/coroutineworker)
 * [DroidconKotlin (touchlab)](https://github.com/touchlab/DroidconKotlin)
 * [KotlinConf 2018 - Kotlin/Native Concurrency Model (Nikolay Igotti)](https://www.youtube.com/watch?v=nw6YTfEyfO0)
 * [Kotlin Multiplatform for iOS Developers (Ben Whitley)](https://www.infoq.com/articles/kotlin-multiplatform-ios-developers/)
 * [Kotlin Multiplatform Projectで考えることいろいろ (Yasuhiro Shimizu)](https://www.yslibrary.net/2019/04/16/thoughts-on-kotlin-mpp/)
-* [Kotlin/Native (Stranger) Threads -  (Kevin Galligan)](https://medium.com/@kpgalligan/kotlin-native-stranger-threads-ep-2-208523d63c8f)
+* [Kotlin/Native (Stranger) Threads (Kevin Galligan)](https://medium.com/@kpgalligan/kotlin-native-stranger-threads-ep-2-208523d63c8f)
+* [Workers (Sample) (JetBrains/kotlin-native)](https://github.com/JetBrains/kotlin-native/tree/master/samples/workers)
