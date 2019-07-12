@@ -139,27 +139,4 @@ This projects uses [Ktor](https://ktor.io/) to make API calls. The HTTP Client s
 ### Coroutines in Kotlin/Native
 You should be aware of [Kotlin/Native](https://kotlinlang.org/docs/reference/native-overview.html)'s concurrency model when working with coroutines in [Kotlin/Native](https://kotlinlang.org/docs/reference/native-overview.html).
 
-Kotlin/Native's concurrency model is quite different from the JVM one. In Kotlin/Native, when you share an object between threads, it becomes frozen. This means that the object can be read, but not modified. If you try to modify it, an [InvalidMutabilityException](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native.concurrent/-invalid-mutability-exception/index.html) will be thrown. Moreover, references will also be frozen. The freezing process makes an objects subgraph and recursively apply [freeze](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native.concurrent/freeze.html) to everything referenced.
-
-For more information, check out the following document and talk:
-* [Concurrency in Kotlin/Native](https://github.com/JetBrains/kotlin-native/blob/master/CONCURRENCY.md) - A document from the Kotlin/Native GitHub repo
-* https://www.youtube.com/watch?v=nw6YTfEyfO0 - A talk by Nikolay Igotti during KotlinConf 2018
-
-As result, in [Kotlin/Native](https://kotlinlang.org/docs/reference/native-overview.html), coroutines are, currently, [only supported on the main thread](https://github.com/Kotlin/kotlinx.coroutines/issues/462).
-
-In order to be able to run asynchronous code on iOS side, you will need to provide an `actual` implementation of a `Dispatcher`. At the moment, this hasn't be done yet in this project, but here is an example of implementation that I found [here](https://www.infoq.com/articles/kotlin-multiplatform-ios-developers/).
-
-```kotlin
-internal actual val dispatcher: CoroutineDispatcher = NsQueueDispatcher(dispatch_get_main_queue())
-
-internal class NsQueueDispatcher(private val dispatchQueue: dispatch_queue_t) : CoroutineDispatcher() {
-   override fun dispatch(context: CoroutineContext, block: Runnable) {
-       dispatch_async(dispatchQueue.freeze()) {
-           block.run()
-       }
-   }
-}
-```
-
-This makes use of the main queue to run your code.
-
+Read the following document for more information: https://github.com/ApplETS/Notre-Dame/wiki/Coroutines-and-Concurrency-in-Kotlin-Native-(EN)
