@@ -8,6 +8,12 @@ For more information, check out the following document and talk:
 
 As a result, in [Kotlin/Native](https://kotlinlang.org/docs/reference/native-overview.html), coroutines are, currently, [only supported on the main thread](https://github.com/Kotlin/kotlinx.coroutines/issues/462).
 
+## Global Variables
+
+- Unmarked global variables can be only accessed from the main thread (the thread *Kotlin/Native*runtime was first initialized), if other thread access such a global, [IncorrectDereferenceException](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native/-incorrect-dereference-exception/index.html) is thrown 
+- A global variable marked with the [ThreadLocal](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native.concurrent/-thread-local/index.html) annotation make it remains mutable, but every thread will have its own copy of the object, so changes in one thread are not reflected in another.
+- A global variable marked with [SharedImmutable](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native.concurrent/-shared-immutable/index.html) is sharable between threads, but it becomes frozen
+
 ## Dispatcher
 
 Each coroutine is executed in a context that includes a [CoroutineDispatcher](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-dispatcher/index.html) that determines what thread or thread pool it uses for its execution. The library offers several [Dispatchers](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-dispatchers/index.html). However, the IO dispatcher is only available for the JVM.
@@ -36,10 +42,11 @@ internal class NsQueueDispatcher(private val dispatchQueue: dispatch_queue_t) : 
 }
 ```
 
-This makes use of the main queue to run your code.
+This makes use of the main queue to run your code. This could cause some jank in your UI. For example, as mentioned in this [Stack Overflow post](https://stackoverflow.com/questions/55550113/json-serialization-freezes-the-ui), fetching some data from could freeze your UI because, even though the network call is done on a background thread by the network library, the JSON parsing would be performed on the main thread.
 
 ## References
 * [Concurrency in Kotlin/Native (JetBrains/kotlin-native)](https://github.com/JetBrains/kotlin-native/blob/master/CONCURRENCY.md)
+* [DroidconKotlin (touchlab)](https://github.com/touchlab/DroidconKotlin)
 * [KotlinConf 2018 - Kotlin/Native Concurrency Model (Nikolay Igotti)](https://www.youtube.com/watch?v=nw6YTfEyfO0)
 * [Kotlin Multiplatform for iOS Developers (Ben Whitley)](https://www.infoq.com/articles/kotlin-multiplatform-ios-developers/)
 * [Kotlin Multiplatform Projectで考えることいろいろ (Yasuhiro Shimizu)](https://www.yslibrary.net/2019/04/16/thoughts-on-kotlin-mpp/)
