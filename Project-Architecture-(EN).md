@@ -98,32 +98,20 @@ Resource.loading(myData)
 ```
 
 ## DB
-The shared module has interfaces that contains suspend functions. Here is an example of an interface:
+The shared uses the expect / actual mechanism. Here is an example :
 ```kotlin
-interface DashboardCardDatabase {
-    suspend fun dashboardCards(): ReceiveChannel<List<DashboardCard>>
+expect class DashboardCardDatabase {
+    fun dashboardCards(): ReceiveChannel<List<DashboardCard>>
     ...
 }
 ```
 
-An instance can then be passed to the repository's constructor like so:
-```kotlin
-class DashboardCardRepository @Inject constructor(private val database: DashboardCardDatabase) {
-    suspend fun dashboardCards(): ReceiveChannel<List<DashboardCard>> {
-        return withContext(EtsMobileDispatchers.IO) {
-            database.dashboardCards()
-        }
-    }
-
-    ...
-}
-```
 Each platform needs to implement the interface. For example, Android makes use of [Room](https://developer.android.com/topic/libraries/architecture/room) to implement the methods.
 ```kotlin
-class DashboardCardDatabaseImpl @Inject constructor(
+actual class DashboardCardDatabase @Inject constructor(
     private val dao: DashboardCardDao
 ) : DashboardCardDatabase {
-    override suspend fun dashboardCards(): ReceiveChannel<List<DashboardCard>> {
+    actual suspend fun dashboardCards(): ReceiveChannel<List<DashboardCard>> {
         return dao.getAll().map {
             it.toDashboardCards()
         }.openSubscription()
@@ -157,7 +145,7 @@ For more information, check out the following document and talk:
 * [Concurrency in Kotlin/Native](https://github.com/JetBrains/kotlin-native/blob/master/CONCURRENCY.md) - A document from the Kotlin/Native GitHub repo
 * https://www.youtube.com/watch?v=nw6YTfEyfO0 - A talk by Nikolay Igotti during KotlinConf 2018
 
-As result, in [Kotlin/Native](https://kotlinlang.org/docs/reference/native-overview.html), coroutines are [only supported on the main thread](https://github.com/Kotlin/kotlinx.coroutines/issues/462).
+As result, in [Kotlin/Native](https://kotlinlang.org/docs/reference/native-overview.html), coroutines are, currently, [only supported on the main thread](https://github.com/Kotlin/kotlinx.coroutines/issues/462).
 
 In order to be able to run asynchronous code on iOS side, you will need to provide an `actual` implementation of a `Dispatcher`. At the moment, this hasn't be done yet in this project, but here is an example of implementation that I found [here](https://www.infoq.com/articles/kotlin-multiplatform-ios-developers/).
 
