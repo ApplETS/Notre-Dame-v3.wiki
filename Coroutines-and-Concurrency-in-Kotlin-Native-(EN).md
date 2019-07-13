@@ -42,7 +42,7 @@ internal class NsQueueDispatcher(private val dispatchQueue: dispatch_queue_t) : 
 }
 ```
 
-This makes use of the main queue to run your code. This could cause some jank in your UI. For example, as mentioned in this [Stack Overflow post](https://stackoverflow.com/questions/55550113/json-serialization-freezes-the-ui), fetching some data from could freeze your UI because, even though the network call is done on a background thread by the network library, the JSON parsing would be performed on the main thread.
+This makes use of the main queue to run your code. This could cause some jank in your UI. For example, as mentioned in this [Stack Overflow post](https://stackoverflow.com/questions/55550113/json-serialization-freezes-the-ui), fetching some data from a webservice could freeze your UI because, even though the network call is done on a background thread by the network library, the JSON parsing would be performed on the main thread.
 
 ## Worker
 
