@@ -2,10 +2,6 @@ You should be aware of [Kotlin/Native](https://kotlinlang.org/docs/reference/nat
 
 Kotlin/Native's concurrency model is quite different from the JVM one. In Kotlin/Native, when you share an object between threads, it becomes frozen. This means that the object can be read, but not modified. If you try to modify it, an [InvalidMutabilityException](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native.concurrent/-invalid-mutability-exception/index.html) will be thrown. Moreover, references will also be frozen. The freezing process makes an objects subgraph and recursively apply [freeze](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native.concurrent/freeze.html) to everything referenced.
 
-For more information, check out the following document and talk:
-* [Concurrency in Kotlin/Native](https://github.com/JetBrains/kotlin-native/blob/master/CONCURRENCY.md) - A document from the Kotlin/Native GitHub repo
-* https://www.youtube.com/watch?v=nw6YTfEyfO0 - A talk by Nikolay Igotti during KotlinConf 2018
-
 As a result, in [Kotlin/Native](https://kotlinlang.org/docs/reference/native-overview.html), coroutines are, currently, [only supported on the main thread](https://github.com/Kotlin/kotlinx.coroutines/issues/462).
 
 ## Global Variables
@@ -49,6 +45,15 @@ This makes use of the main queue to run your code. This could cause some jank in
 Kotlin/Native offers the concept of [Worker](https://github.com/JetBrains/kotlin-native/blob/master/runtime/src/main/kotlin/kotlin/native/concurrent/Worker.kt) that let you submit jobs to a queue that will be performed on threads. Each [Worker](https://github.com/JetBrains/kotlin-native/blob/master/runtime/src/main/kotlin/kotlin/native/concurrent/Worker.kt) has its own state, but can share immutable data. An object belonging to a worker can be disconnected and connected to another worker. In other, a worker can transfer the ownership of a mutable Kotlin object to another worker. 
 
 It might be worth taking a look at [coroutineworker](https://github.com/Autodesk/coroutineworker), a library made by Autodesk which offers Kotlin Coroutine-based worker for native.
+
+## Addendum
+For more information about the concurrency native in Kotlin/Native, check out the following document: 
+* [Concurrency in Kotlin/Native from JetBrains/kotlin-native](https://github.com/JetBrains/kotlin-native/blob/master/CONCURRENCY.md)
+
+You can also watch the following video where Nikolay Ignotti presented on the subject during KotlinCong 2018.
+<div align="center">
+  <a href="https://www.youtube.com/watch?v=nw6YTfEyfO0"><img src="https://img.youtube.com/vi/nw6YTfEyfO0/0.jpg" alt="Talk by Nikolay Igotti during KotlinConf 2018"></a>
+</div>
 
 ## References
 * [Concurrency in Kotlin/Native (JetBrains/kotlin-native)](https://github.com/JetBrains/kotlin-native/blob/master/CONCURRENCY.md)
