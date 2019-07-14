@@ -1,7 +1,5 @@
-### This document is a WIP.
-
 ## Introduction
-The app was initially planned to have two different code base: one for Android and one for iOS. However, the Android app progressed much faster than the iOS app. As a result, we have already released a beta version of the Android app. You can [download it from the Play Store](https://play.google.com/store/apps/details?id=ca.etsmtl.applets.etsmobile.beta). Most of the code is based on Android specific components and libraries. If you are interested, you can check out the architecture [here](https://github.com/ApplETS/Notre-Dame/wiki/Architecture-(EN)) for more information. 
+ÉTSMobile was initially planned to have two different code base: one for Android and one for iOS. However, the Android app progressed much faster than the iOS app. As a result, we had already released a beta version of the Android app while the iOS lagged behind. You can [download the Android app from the Play Store](https://play.google.com/store/apps/details?id=ca.etsmtl.applets.etsmobile.beta). Most of the code is based on Android specific components and libraries. If you are interested, you can check out the architecture [here](https://github.com/ApplETS/Notre-Dame/wiki/Architecture-(EN)) for more information. 
 
 It has then be decided to migrate the project to [Kotlin Multiplatform](https://kotlinlang.org/docs/reference/multiplatform.html), so that code can shared between the two platforms and help the iOS app progress at a much faster rate. The goal is to be able to share code between the two platforms and replace most of the initial Android source code (except the UI stuff) with the new shared code, so that less code have to be maintained. 
 
@@ -98,7 +96,7 @@ Resource.loading(myData)
 ```
 
 ## DB
-The shared uses the expect / actual mechanism. Here is an example :
+The shared classes uses the expect / actual mechanism. Here is an example :
 ```kotlin
 expect class DashboardCardDatabase {
     fun dashboardCards(): ReceiveChannel<List<DashboardCard>>
@@ -106,7 +104,7 @@ expect class DashboardCardDatabase {
 }
 ```
 
-Each platform needs to implement the interface. For example, Android makes use of [Room](https://developer.android.com/topic/libraries/architecture/room) to implement the methods.
+Each platform needs to provide an `actual` implementation. For example, Android makes use of [Room](https://developer.android.com/topic/libraries/architecture/room) to implement the methods.
 ```kotlin
 actual class DashboardCardDatabase @Inject constructor(
     private val dao: DashboardCardDao
