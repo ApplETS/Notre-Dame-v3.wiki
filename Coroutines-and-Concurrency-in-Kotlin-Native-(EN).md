@@ -6,9 +6,9 @@ As a result, in [Kotlin/Native](https://kotlinlang.org/docs/reference/native-ove
 
 ## Global Variables
 
-- Unmarked global variables can be only accessed from the main thread (the thread *Kotlin/Native* runtime was first initialized), if other thread access such a global, [IncorrectDereferenceException](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native/-incorrect-dereference-exception/index.html) is thrown 
+- Unmarked global variables can be only accessed from the main thread (the thread *Kotlin/Native* runtime was first initialized), if other thread access such a global, [IncorrectDereferenceException](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native/-incorrect-dereference-exception/index.html) is thrown. 
 - A global variable marked with the [ThreadLocal](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native.concurrent/-thread-local/index.html) annotation make it remains mutable, but every thread will have its own copy of the object, so changes in one thread are not reflected in another.
-- A global variable marked with [SharedImmutable](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native.concurrent/-shared-immutable/index.html) is sharable between threads, but it becomes frozen
+- A global variable marked with [SharedImmutable](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.native.concurrent/-shared-immutable/index.html) is sharable between threads, but it becomes frozen.
 
 ## Dispatcher
 
@@ -50,7 +50,7 @@ It might be worth to take a look at [coroutineworker](https://github.com/Autodes
 For more information about the concurrency native in Kotlin/Native, check out the following document: 
 * [Concurrency in Kotlin/Native from JetBrains/kotlin-native](https://github.com/JetBrains/kotlin-native/blob/master/CONCURRENCY.md)
 
-You can also watch the following video where Nikolay Ignotti presented on the subject during KotlinCong 2018.
+You can also watch the following video where Nikolay Ignotti presented on the subject during KotlinConf 2018.
 <div align="center">
   <a href="https://www.youtube.com/watch?v=nw6YTfEyfO0"><img src="https://img.youtube.com/vi/nw6YTfEyfO0/0.jpg" alt="Talk by Nikolay Igotti during KotlinConf 2018"></a>
 </div>
