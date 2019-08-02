@@ -42,7 +42,7 @@ This makes use of the main queue to run your code. This could cause some jank in
 
 ## Worker
 
-Kotlin/Native offers the concept of [Worker](https://github.com/JetBrains/kotlin-native/blob/master/runtime/src/main/kotlin/kotlin/native/concurrent/Worker.kt) that let you submit jobs to a queue that will be performed on threads. Each [Worker](https://github.com/JetBrains/kotlin-native/blob/master/runtime/src/main/kotlin/kotlin/native/concurrent/Worker.kt) has its own state, but can share immutable data. An object belonging to a worker can be disconnected and connected to another worker. In other, a worker can transfer the ownership of a mutable Kotlin object to another worker. 
+Kotlin/Native offers the concept of [Worker](https://github.com/JetBrains/kotlin-native/blob/master/runtime/src/main/kotlin/kotlin/native/concurrent/Worker.kt) that let you submit jobs to a queue that will be performed on threads. Each [Worker](https://github.com/JetBrains/kotlin-native/blob/master/runtime/src/main/kotlin/kotlin/native/concurrent/Worker.kt) has its own state, but can share immutable data. An object belonging to a worker can be disconnected and connected to another worker. In other words, a worker can transfer the ownership of a mutable Kotlin object to another worker. 
 
 It might be worth taking a look at [coroutineworker](https://github.com/Autodesk/coroutineworker), a library made by Autodesk which offers Kotlin Coroutine-based worker for native.
 
