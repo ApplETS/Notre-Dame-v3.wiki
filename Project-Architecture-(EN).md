@@ -24,7 +24,7 @@ The view has a reference to its `ViewModel` but the `ViewModel` has no informati
 The base class `ViewModel` expects an actual [CoroutineScope](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-scope/) from each platform.
 ```kotlin
 expect open class ViewModel() {
-    val scope: CoroutineScope
+    val vmScope: CoroutineScope
 }
 ```
 <details><summary>Android</summary>
@@ -61,15 +61,15 @@ Here is video that talks a little bit about use cases: https://youtu.be/Sy6Zdgqr
 ## Repository
 The repository module implements the [repository pattern](https://commonsware.com/AndroidArch/previews/the-repository-pattern). The repository module serves as a clean API so that that the rest of the app can retrieve data easily. It acts as a mediator for between the `DB` and the `API` modules. The module handle data operations by using [Coroutines Suspend Functions](https://kotlinlang.org/docs/reference/coroutines/composing-suspending-functions.html).
 
-The repository creates and returns a [Coroutine Channel](https://kotlinlang.org/docs/reference/coroutines/channels.html) that the app "subscribes" to in order to be notified of further updates. The `Channel` will be updated with relevant data and a status (loading, success or failure). The status allows the UI to update its state accordingly. For example, for the loading status, the UI can display a loading bar. 
+The repository creates and returns a [Flow](https://github.com/Kotlin/kotlinx.coroutines/blob/master/docs/flow.md) that the app "subscribes" to in order to be notified of further updates. The [Flow](https://github.com/Kotlin/kotlinx.coroutines/blob/master/docs/flow.md) will be updated with relevant data and a status (loading, success or failure). The status allows the UI to update its state accordingly. For example, for the loading status, the UI can display a loading bar. 
 
 Here are the operations that are generally done by the repository module:
 1. The process starts when the rest of the app calls-in the repository.
 2. The repository starts by calling the DB module which will fetch the data stored in the DB.
-3. The DB module exposes suspend functions. Each function used to query data returns a `ReceiveChannel` so that it can be observed. This allows the `ReceiveChannel` to be updated automatically whenever the related data change in the database.
-4. The query finishes and the channel is updated with cached data and a "loading" status. The app should have displayed a loading state by now.
+3. The DB module exposes suspend functions. Each function used to query data returns a [Flow](https://github.com/Kotlin/kotlinx.coroutines/blob/master/docs/flow.md) so that it can be observed. This allows the [Flow](https://github.com/Kotlin/kotlinx.coroutines/blob/master/docs/flow.md) to be updated automatically whenever the related data change in the database.
+4. The query finishes and the [Flow](https://github.com/Kotlin/kotlinx.coroutines/blob/master/docs/flow.md) is updated with cached data and a "loading" status. The app should have displayed a loading state by now.
 5. The repository calls the API module to start fetching data from the webservice.
-6. The webservice returns a response. If the call succeeded, the repository updates the DB with the new data. The `Channel` is also updated with a "success status" and new data coming from the DB. If the call failed, the `Channel` is updated with a "failure" status.
+6. The webservice returns a response. If the call succeeded, the repository updates the DB with the new data. The [Flow](https://github.com/Kotlin/kotlinx.coroutines/blob/master/docs/flow.md) is also updated with a "success status" and new data coming from the DB. If the call failed, the [Flow](https://github.com/Kotlin/kotlinx.coroutines/blob/master/docs/flow.md) is updated with a "failure" status.
 
 ### How to deliver the data and its status?
 To do so, use the `Resource` class. It encapsulates both the data and its state.
@@ -99,7 +99,7 @@ Resource.loading(myData)
 The shared classes uses the expect / actual mechanism. Here is an example :
 ```kotlin
 expect class DashboardCardDatabase {
-    fun dashboardCards(): ReceiveChannel<List<DashboardCard>>
+    fun dashboardCards(): Flow<List<DashboardCard>>
     ...
 }
 ```
@@ -109,11 +109,10 @@ Each platform needs to provide an `actual` implementation. For example, Android 
 actual class DashboardCardDatabase @Inject constructor(
     private val dao: DashboardCardDao
 ) : DashboardCardDatabase {
-    actual suspend fun dashboardCards(): ReceiveChannel<List<DashboardCard>> {
-        return dao.getAll().map {
-            it.toDashboardCards()
-        }.openSubscription()
-    }
+    actual fun dashboardCards(): Flow<List<DashboardCard>> = dao.getAll()
+        .map { entities ->
+            entities.toDashboardCards()
+        }
 
     ...
 }
@@ -123,12 +122,12 @@ For reference, here it's the DAO for the actual Room database:
 @Dao
 interface DashboardCardDao {
     @Query("SELECT * FROM dashboardcardentity ORDER BY position")
-    fun getAll(): Flowable<List<DashboardCardEntity>>
+    fun getAll(): Flow<List<DashboardCardEntity>>
 
     ...
 }
 ```
-Take note that the method `getAll` returns a `Flowable` which is part of [RxJava](https://github.com/ReactiveX/RxJava). We need to return a `Flowable` because Room can't return a `Channel` at the moment. The `Flowable` is simply converted to a `Channel` afterwards by calling `openSubscription()`.
+Take note that the method `getAll` returns a [Flow](https://github.com/Kotlin/kotlinx.coroutines/blob/master/docs/flow.md) which is part of [Kotlin Coroutines](https://kotlinlang.org/docs/reference/coroutines-overview.html).
 
 ## API
 This projects uses [Ktor](https://ktor.io/) to make API calls. The HTTP Client supports several platforms using the experimental multiplatform support of Kotlin.
