@@ -1,7 +1,7 @@
 ## What do I have to do to publish a new version of ÉTSMobile bêta?
 Not much. Currently, the deployment of the beta version is done automatically by [Travis-CI](https://travis-ci.org/) and [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher). The release process starts when a commit is made on master. 
 
-Even though the process is automated, human intervention is still and only needed to update the release notes published on the Play Store. The app's release notes are stored [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/app/src/main/play/release-notes). Before committing on master, the release notes should be changed. If not, the previous release notes will be used. 
+Even though the process is automated, human intervention is still and only needed to update the release notes and the screenshots published on the Play Store. The app's release notes are stored [here](https://github.com/ApplETS/Notre-Dame/tree/master/android/app/src/main/play/release-notes). Before committing on master, the release notes should be changed. If not, the previous release notes will be used. 
 
 ## Steps done by Gradle Play Publisher and Travis-CI
 Here are the steps done by [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-publisher) and [Travis-CI](https://travis-ci.org/) to release the beta version:
